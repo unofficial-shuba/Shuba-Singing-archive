@@ -2983,7 +2983,7 @@ window.addEventListener("error", (e => {
       return;
     }
     const q = Object.keys(params).map((k => k + "=" + encodeURIComponent(params[k]))).join("&");
-    copyText(db.appUrl + "?" + q, okMsg);
+    copyText(db.appUrl + "?" + q, okMsg + (db.canEdit ? "（GAS版：自分だけが開けるリンクです）" : ""));
   }
   function findSongKey(title, artist) {
     const k = normKey({
@@ -4459,7 +4459,7 @@ window.addEventListener("error", (e => {
     const dr = detailCtx();
     const sum = dr ? dr.label : catFilter ? SHORT[catFilter] : on.length === CATS.length ? "全部" : on.length + "/" + CATS.length;
     $("targetBtn").innerHTML = `<svg class="tg-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="14" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="8" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="16" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle></svg><span class="tg-txt">対象：${esc(sum)} ▾</span>`;
-    $("targetBtn").title = "順番・ランダム再生の対象：" + (dr ? dr.title + "（詳細ページを開いている間）" : catFilter ? catFilter + "のみ（絞り込み中）" : on.join("・") || "なし");
+    $("targetBtn").title = "順番・ランダム再生の対象：" + (dr ? dr.title + "（" + (dr.scope || "詳細ページを開いている間") + "）" : catFilter ? catFilter + "のみ（絞り込み中）" : on.join("・") || "なし");
     $("targetBtn").setAttribute("aria-label", $("targetBtn").title);
     $("targetBtn").setAttribute("aria-pressed", !!catFilter || !!dr);
     $("tpFilterNote").hidden = !catFilter;
@@ -5661,7 +5661,7 @@ window.addEventListener("error", (e => {
     }
     if (!autoSwitchAt || !lastSeek) return;
     if (ytState === 3 || ytState === 0) return;
-    if (ytState === 2 && resumeTries < 6 && !(lastSeek && autoSwitchAt && Math.abs(lastSeek.at - autoSwitchAt) < 3e3)) return;
+    if (ytState === 2 && resumeTries < RESUME_MAX && !(lastSeek && autoSwitchAt && Math.abs(lastSeek.at - autoSwitchAt) < 3e3)) return;
     const {videoId: videoId, t: t} = lastSeek;
     if (!(ytPlayer && ytReady)) {
       ytAutoFixFor = videoId + "@" + t;
@@ -5699,6 +5699,7 @@ window.addEventListener("error", (e => {
     autoSwitchAt = document.hidden ? Date.now() : 0;
     resumeTries = 0;
     resumeChain = 0;
+    playTriesSinceLoad = 0;
     $("player").classList.remove("idle");
     const idx = i < 0 ? -1 : i;
     current = {
@@ -6080,37 +6081,43 @@ window.addEventListener("error", (e => {
   let ytState = -1;
   let autoSwitchAt = 0, resumeTries = 0;
   let resumeChain = 0;
+  const RESUME_MAX = 12;
+  let playTriesSinceLoad = 0;
   function bgResume(reason) {
-    if (!document.hidden || !autoSwitchAt || Date.now() - autoSwitchAt > 9e4 || resumeTries >= 6) return;
+    if (!document.hidden || !autoSwitchAt || Date.now() - autoSwitchAt > 9e4 || resumeTries >= RESUME_MAX) return;
     if (!(ytPlayer && ytReady)) return;
-    if (reason === "paused" && !(lastSeek && Date.now() - lastSeek.at < 8e3)) return;
+    if (reason === "paused") {
+      const sinceSwitch = lastSeek ? Date.now() - lastSeek.at : 1e9;
+      const bounced = lastSeek && lastPlayAt >= lastSeek.at && Date.now() - lastPlayAt < 3e3;
+      if (!(sinceSwitch < 8e3 || sinceSwitch < 3e4 && bounced)) return;
+    }
     if (resumeChain) return;
     dbg("再開を試す(" + reason + ")");
-    const delays = [ 400, 1500, 4e3, 9e3, 18e3, 3e4 ];
     const chain = ++resumeChain > 1e9 ? resumeChain = 1 : resumeChain;
     const step = () => {
       if (resumeChain !== chain) return;
-      if (!document.hidden || !(ytPlayer && ytReady) || !current || ytState === 1 || ytState === 3 || ytState === 0 || resumeTries >= 6) {
+      if (!document.hidden || !(ytPlayer && ytReady) || !current || ytState === 1 || ytState === 3 || ytState === 0 || resumeTries >= RESUME_MAX) {
         resumeChain = 0;
         return;
       }
       const n = resumeTries++;
       try {
-        if (n < 2 || !lastSeek || loadedVideo !== lastSeek.videoId) {
-          dbg("再生の指示 " + (n + 1) + "回目");
-          ytPlayer.playVideo();
-        } else {
-          const ct = currentTimeNow(), at = ytState === 2 && ct != null && ct > 0 ? Math.floor(ct) : lastSeek.t;
-          dbg("読み込み直し " + (n + 1) + "回目 @" + at);
+        if ((ytState === -1 || ytState === 5) && playTriesSinceLoad >= 3 && lastSeek && loadedVideo === lastSeek.videoId) {
+          dbg("読み込み直し " + (n + 1) + "回目 @" + lastSeek.t);
+          playTriesSinceLoad = 0;
           ytPlayer.loadVideoById({
             videoId: lastSeek.videoId,
-            startSeconds: at
+            startSeconds: lastSeek.t
           });
+        } else {
+          dbg("再生の指示 " + (n + 1) + "回目");
+          playTriesSinceLoad++;
+          ytPlayer.playVideo();
         }
       } catch (e) {}
-      if (resumeTries < delays.length) setTimeout(step, delays[resumeTries] - delays[resumeTries - 1]); else resumeChain = 0;
+      if (resumeTries < RESUME_MAX) setTimeout(step, n < 8 ? 1e3 : 2500); else resumeChain = 0;
     };
-    setTimeout(step, delays[0]);
+    setTimeout(step, 400);
   }
   function mediaPlaying() {
     if (videoEl && document.contains(videoEl)) return !videoEl.paused && !videoEl.seeking && videoEl.readyState >= 3;
@@ -6236,6 +6243,7 @@ window.addEventListener("error", (e => {
     if (loadKicks >= 2 || since < (loadKicks ? 9e3 : 4e3) || since > 6e4) return;
     loadKicks++;
     dbg("鳴り始めないので早めに読み込み直す " + loadKicks + "回目");
+    playTriesSinceLoad = 0;
     try {
       ytPlayer.loadVideoById({
         videoId: lastSeek.videoId,
@@ -6268,7 +6276,27 @@ window.addEventListener("error", (e => {
     b.setAttribute("aria-label", MODE_LABEL[m]);
   }
   function detailCtx() {
-    if (!linkView || poolNoLink || view !== "songs" || loading) return null;
+    if (!linkView || poolNoLink || loading) return null;
+    if (view === "streams" && focusStream) {
+      const fs = db.streams.find((x => x.id === focusStream));
+      if (!fs) return null;
+      const perfs = [];
+      fs.songs.forEach(((x, i) => {
+        if (!isPartFollower(fs, i) && !inMedley(fs, i)) perfs.push({
+          s: fs,
+          i: i
+        });
+      }));
+      return {
+        key: "f:" + focusStream,
+        label: "この配信",
+        title: "リンクで開いた配信「" + fs.title + "」のセトリ",
+        scope: "リンクで開いた配信を表示している間",
+        perfs: perfs,
+        unitOk: false
+      };
+    }
+    if (view !== "songs") return null;
     if (detailKey) {
       const r = songDetailData(detailKey);
       if (!r) return null;
