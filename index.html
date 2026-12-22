@@ -13,10 +13,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://shuba-singing-archive.com/">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="https://shuba-singing-archive.com/favicon.ico" sizes="any">
+<link rel="icon" href="https://shuba-singing-archive.com/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="https://shuba-singing-archive.com/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="https://shuba-singing-archive.com/apple-touch-icon.png">
 <meta name="theme-color" content="#f2f1f6">
 <title>非公式大空スバル歌唱データベース</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +37,7 @@
   --cat-live: #2a6f7a;
   --cat-paid: #a0620d;
   --cat-orig: #5a49c2;
+  --cat-unit: #3f8f2a;
   --font-display: "Dela Gothic One", "Hiragino Sans", "Yu Gothic", sans-serif;
   --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -45,13 +46,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #15131d; --surface: #1f1c2a; --ink: #ecebf3; --muted: #9a96ad;
-    --line: #34304a; --accent: #ff6fa3; --accent-soft: #3a2131; --cue: #6cc3cf; --cat-cover: #ff6fa3; --cat-live: #6cc3cf; --cat-paid: #f0b35a; --cat-orig: #a99bff;
+    --line: #34304a; --accent: #ff6fa3; --accent-soft: #3a2131; --cue: #6cc3cf; --cat-cover: #ff6fa3; --cat-live: #6cc3cf; --cat-paid: #f0b35a; --cat-orig: #a99bff; --cat-unit: #8fd77a;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #15131d; --surface: #1f1c2a; --ink: #ecebf3; --muted: #9a96ad;
-  --line: #34304a; --accent: #ff6fa3; --accent-soft: #3a2131; --cue: #6cc3cf; --cat-cover: #ff6fa3; --cat-live: #6cc3cf; --cat-paid: #f0b35a; --cat-orig: #a99bff;
+  --line: #34304a; --accent: #ff6fa3; --accent-soft: #3a2131; --cue: #6cc3cf; --cat-cover: #ff6fa3; --cat-live: #6cc3cf; --cat-paid: #f0b35a; --cat-orig: #a99bff; --cat-unit: #8fd77a;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -273,7 +274,7 @@ body.dbmode .now-title .now-detail, body.dbmode .now-title br { display: none; }
 .part-tag { display: inline-block; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; vertical-align: 1px; flex: none; }
 .song .no-follow { opacity: .45; }
 .clip-tag { display: inline-block; font-size: 11px; color: #fff; background: var(--cat-paid); border-radius: 4px; padding: 0 6px; vertical-align: 1px; flex: none; }
-.unit-tag { display: inline-block; margin-left: 8px; font-size: 11px; color: var(--cue); border: 1px solid var(--cue); border-radius: 4px; padding: 0 6px; vertical-align: 1px; }
+.unit-tag { display: inline-block; margin-left: 8px; font-size: 11px; color: var(--cat-unit); border: 1px solid var(--cat-unit); border-radius: 4px; padding: 0 6px; vertical-align: 1px; }
 .cut-note { display: inline-block; margin-left: 8px; font-size: 11px; color: var(--muted); border: 1px dashed var(--muted); border-radius: 4px; padding: 0 6px; vertical-align: 1px; }
 .perf.cut { border-style: dashed; color: var(--muted); cursor: default; }
 .perf .perf-tag { margin-left: 6px; font-family: var(--font-body); font-size: 11px; font-weight: 700; }
@@ -366,7 +367,7 @@ dialog::backdrop { background: rgb(10 8 20 / .5); }
 [data-cat="生誕、周年ライブ・3D配信"] { --catc: var(--cat-live); }
 [data-cat="有料ライブ"] { --catc: var(--cat-paid); }
 [data-cat="オリジナル楽曲"] { --catc: var(--cat-orig); }
-[data-cat="ユニット楽曲"] { --catc: var(--cue); }
+[data-cat="ユニット楽曲"] { --catc: var(--cat-unit); }
 .tag.cat { border-color: var(--catc); color: var(--catc); }
 .cat-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--catc); margin-right: 6px; vertical-align: 1px; }
 .cat-mix { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--muted); }
@@ -892,7 +893,7 @@ button.songrow-title:hover { color: var(--accent-text); text-decoration: underli
 .dt-title { font: 400 28px/1.25 var(--font-display); margin: 0; overflow-wrap: anywhere; }
 .st { display: inline-block; font: 700 10.5px var(--font-body); line-height: 1.75; border-radius: 999px; padding: 0 8px; white-space: nowrap; vertical-align: middle; }
 .st.orig { color: #fff; background: var(--accent); }
-.st.unit { color: var(--cue); background: color-mix(in srgb, var(--cue) 14%, transparent); }
+.st.unit { color: var(--cat-unit); background: color-mix(in srgb, var(--cat-unit) 14%, transparent); }
 .st.collab { color: var(--cat-orig); background: color-mix(in srgb, var(--cat-orig) 14%, transparent); }
 .st.cover { color: var(--muted); border: 1px solid var(--line); line-height: calc(1.75em - 2px); }
 .dbt .ar .st, .s-info .st { margin-left: 2px; }
@@ -1458,6 +1459,169 @@ body.dbmode .follow-sw { display: none; }
 
 /* タイトルの欄は、列の幅いっぱいまで使えるようにする（文字の大きさは fitDbName で列に収める） */
 .top .brand { justify-self: stretch !important; min-width: 0; }
+/* スマホ：曲の表が画面の幅からはみ出して、右端の再生ボタンが切れるのを直す */
+@media (max-width: 720px) {
+  .dbt { width: 100%; table-layout: fixed; }
+  .dbt .c-jk { width: 38px; }
+  .dbt .c-n { width: 46px; }
+  .dbt .c-d { width: 74px; }
+  .dbt .c-pb { width: 38px; }
+  .dbt .c-ti { overflow: hidden; }
+  .dbt .c-ti .ar { flex-wrap: wrap; }
+  .dbt .c-ti .ar > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+/* ================= 2026/12 追加：お気に入り・次に流す・続きから・年へ移動 ================= */
+/* 曲の行の右端の操作。PCはマウスを乗せた行だけに出し、スマホは「…」から開く */
+li.song { padding-right: 44px; }
+.s-acts { position: absolute; right: 36px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 2px; padding-left: 22px; background: linear-gradient(90deg, transparent, var(--surface) 20px); z-index: 2; }
+.song.playing .s-acts, .dt-row.playing + .s-acts { background: linear-gradient(90deg, transparent, var(--accent-soft) 20px); }
+.dt-rw .s-acts { right: 8px; background: linear-gradient(90deg, transparent, var(--bg) 20px); }
+.s-act { all: unset; box-sizing: border-box; cursor: pointer; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); transition: background .12s, color .12s; }
+.s-act:hover { color: var(--accent-text); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.s-act:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.s-act[aria-pressed="true"] { color: var(--accent-text); }
+.s-act.star[aria-pressed="true"] path, .fav-now[aria-pressed="true"] path, .sheet-b.on[data-row="fav"] path { fill: var(--accent); stroke: var(--accent); }
+/* お気に入りの印（行にマウスを乗せると、同じ場所が押せる ☆ に変わる） */
+li.song.fav::after, .dt-rw.fav::after { content: "★"; position: absolute; right: 44px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 14px; line-height: 1; pointer-events: none; }
+li.song.fav:has(> .s-acts)::after, .dt-rw.fav:has(> .s-acts)::after { display: none; }
+@media (min-width: 721px) { li.song.fav { padding-right: 66px; } }
+.dt-rw { position: relative; min-width: 0; }
+.dt-rw .dt-row { padding-right: 34px; }
+.dt-rw.fav::after { right: 14px; }
+.dt-rows > .dt-rw:first-child > .dt-row { border-top: 0; }
+.dt-rw:has(> .dt-row.playing) + .dt-rw > .dt-row { border-top-color: transparent; }
+/* スマホの「…」 */
+.s-more.dots { opacity: 1; width: 36px; height: 36px; right: 2px; border: 0; border-radius: 50%; color: var(--muted); background: radial-gradient(circle at 50% 50%, currentColor 0 1.700px, transparent 2.200px) 0 0 / 6px 100% repeat-x; background-size: 6px 100%; background-position: 50% 0; -webkit-mask: linear-gradient(#000 0 0) center / 18px 8px no-repeat; mask: linear-gradient(#000 0 0) center / 18px 8px no-repeat; }
+.s-more.dots:active { color: var(--accent-text); }
+/* 検索で、共演者やタイアップに当てはまったとき、その理由を小さく出す */
+.s-why { display: block; min-width: 0; max-width: 100%; font-size: 11.500px; line-height: 1.500; color: var(--cue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song .s-main.has-av > .s-why { grid-column: 1; grid-row: 3; }
+.dbt .ar .s-why { flex-basis: 100%; }
+/* 絞り込みの「お気に入り」 */
+.catfilter .fav-chip::before { display: none; }
+.tb2 .catfilter .fav-chip { display: inline-flex; align-items: center; gap: 4px; --catc: var(--accent); }
+.fav-chip > span:first-child { color: var(--accent); }
+.fav-chip small { font: 600 11px var(--font-mono); color: var(--muted); }
+.fav-chip small:empty { display: none; }
+@media (min-width: 721px) and (max-width: 1560px) { .fav-chip .fc-t { display: none; } }
+
+/* プレイヤーの ☆ */
+.fav-now { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; z-index: 3; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); background: color-mix(in srgb, var(--ink) 6%, transparent); transition: background .12s, color .12s; }
+.fav-now[hidden], .player.idle .fav-now { display: none; }
+.fav-now:hover, .fav-now[aria-pressed="true"] { color: var(--accent-text); background: var(--accent-soft); }
+.fav-now:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fav-now { top: 8px; right: 46px; }
+@media (min-width: 721px) { body:not(.dbmode) .now { position: relative; } }
+@media (min-width: 1200px) { body:not(.dbmode) .fav-now { top: 0; left: 0; right: auto; width: 32px; height: 32px; } }
+@media (min-width: 721px) and (max-width: 1199px) { body:not(.dbmode) .fav-now { top: -9px; right: 0; width: 28px; height: 28px; } }
+@media (min-width: 721px) and (max-width: 920px) { body:not(.dbmode) .fav-now { right: auto; left: -4px; } body:not(.dbmode) .player:not(.idle) .now-label { visibility: hidden; } }
+@media (min-width: 721px) { body.dbmode .fav-now { top: 50%; margin-top: -17px; right: 46px; } body.dbmode .player:not(.idle) { padding-right: 92px; } }
+@media (max-width: 720px) { .fav-now { top: 46px; right: 4px; width: 32px; height: 32px; } .player:not(.idle) .now { padding-right: 34px; } }
+/* 721〜860px：ボタンが増えた分、曲名と操作が重ならないように動画を少し小さくする */
+@media (min-width: 721px) and (max-width: 860px) { body:not(.dbmode) .player:not(.idle) .screen { width: clamp(250px, calc(100vw - 500px), 356px); } }
+@media (min-width: 721px) and (max-width: 920px) { body.dbmode .player:not(.idle) .screen { width: clamp(180px, calc(100vw - 560px), 356px); } }
+/* 次に流れる曲 */
+.opts .q-btn { position: relative; padding: 6px 9px; line-height: 0; color: var(--ink); }
+.opts .q-btn[hidden] { display: none; }
+.opts .q-btn.has { background: var(--accent-soft); color: var(--accent-text); }
+.q-n { position: absolute; top: -5px; right: -4px; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: var(--accent); color: #fff; font: 700 10.500px/17px var(--font-mono); text-align: center; }
+.queue-panel { position: absolute; right: 16px; bottom: calc(100% + 8px); z-index: 26; width: min(380px, calc(100vw - 32px)); max-height: min(60vh, 460px); overflow-y: auto; box-sizing: border-box; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 34px rgb(20 16 40 / .22); padding: 12px 6px 8px; text-align: left; }
+.queue-panel[hidden] { display: none; }
+/* PCの右プレイヤー：動画に重ならないよう、曲名と操作ボタンの高さの中に、横2列（予約した曲｜このあと）で収める */
+@media (min-width: 1200px) {
+  body:not(.dbmode) .queue-panel { right: 16px; left: 16px; bottom: 66px; width: auto; max-height: 222px; overflow: hidden; padding: 0; }
+  body:not(.dbmode) .queue-panel:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  body:not(.dbmode) .qp-col { max-height: 222px; overflow-y: auto; box-sizing: border-box; padding: 12px 4px 8px; scrollbar-width: thin; }
+  body:not(.dbmode) .qp-col + .qp-col { border-left: 1px solid var(--line); }
+  body:not(.dbmode) .qp-col .qp-sub { margin-top: 0; padding: 1px 10px 6px; border-top: 0; font-size: 12.500px; }
+}
+.qp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 10px 6px; font-size: 13.500px; }
+.qp-clear { all: unset; cursor: pointer; font-size: 12px; color: var(--muted); text-decoration: underline dotted; text-underline-offset: 3px; }
+.qp-clear:hover { color: var(--accent-text); }
+.qp-clear:focus-visible, .qp-x:focus-visible, .qp-t:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 6px; }
+.qp-list { list-style: none; margin: 0; padding: 0; }
+.qp-list li { display: flex; align-items: center; gap: 4px; border-radius: 10px; }
+.qp-list li:hover { background: var(--bg); }
+.qp-no { flex: none; width: 24px; text-align: right; font: 700 12px var(--font-mono); color: var(--accent-text); }
+.qp-t { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; min-width: 0; padding: 7px 8px 7px 10px; display: grid; gap: 1px; }
+.qp-t b { font-size: 13.500px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qp-t small { font-size: 11.500px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qp-list.up .qp-t b { font-weight: 500; }
+.qp-x { all: unset; box-sizing: border-box; cursor: pointer; flex: none; width: 34px; height: 34px; margin-right: 4px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; color: var(--muted); }
+.qp-x:hover { color: var(--accent-text); background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.qp-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 9px 10px 3px; border-top: 1px solid var(--line); font-size: 11.500px; font-weight: 700; color: var(--muted); }
+.qp-sub small { font-size: 11px; font-weight: 500; white-space: nowrap; }
+.qp-none { margin: 0; padding: 4px 10px 6px; font-size: 12.500px; line-height: 1.700; color: var(--muted); }
+.qp-none svg { width: 15px; height: 15px; vertical-align: -3px; }
+
+/* 続きから再生 */
+.player.idle.resume .player-close { display: grid; }
+.player.resume .screen::after { display: none !important; }
+.rs-card { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; color: #fff; background: #0d0c12; }
+.rs-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; transition: opacity .15s; }
+.rs-card:hover img { opacity: .62; }
+.rs-in { position: relative; display: grid; justify-items: center; gap: 8px; font-size: 14px; text-shadow: 0 1px 6px rgb(0 0 0 / .6); }
+.rs-ic { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); box-shadow: 0 6px 20px rgb(0 0 0 / .35); }
+.rs-card:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.rs-line { display: grid; gap: 1px; min-width: 0; }
+.rs-line b { color: var(--accent-text); font-size: 12px; }
+.rs-line > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 1200px) { body:not(.dbmode) .rs-line b { display: none; } body:not(.dbmode) .rs-line { justify-items: center; } }
+@media (max-width: 720px) { .player.idle.resume .now { padding-right: 30px; } .rs-line { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rs-line b { margin-right: 8px; } .rs-line > span { display: inline; } }
+
+/* 長い一覧の移動：検索に戻る・年へ移動 */
+/* 曲の行の右端（「…」や ☆）に重ならないよう、一覧の中央に置く */
+.jump { position: fixed; z-index: 18; left: 16px; right: 16px; width: fit-content; margin: 0 auto; bottom: calc(var(--bar-h, 80px) + 12px); display: flex; align-items: center; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 6px 20px rgb(20 16 40 / .18); }
+.jump[hidden] { display: none; }
+@media (min-width: 1200px) { .jump { bottom: 20px; left: max(16px, (100% - 1640px) / 2); right: calc(max(16px, (100% - 1640px) / 2) + var(--pw, 380px) + 24px); } }
+.jump-b { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.jump-b[hidden] { display: none; }
+.jump-b svg { flex: none; color: var(--accent-text); }
+.jump-q { padding-left: 15px; }
+.jump-q:not([hidden]) + .jump-y { border-left: 1px solid var(--line); padding-left: 12px; }
+.jump-y { font-variant-numeric: tabular-nums; }
+.jump-y[aria-expanded="true"] svg { transform: rotate(180deg); }
+.jump-b:hover { color: var(--accent-text); }
+.jump-b:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 999px; }
+.jump-panel { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 8px); width: min(340px, calc(100vw - 32px)); max-height: min(58vh, 420px); overflow-y: auto; box-sizing: border-box; padding: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 34px rgb(20 16 40 / .22); }
+.jump-panel[hidden] { display: none; }
+.jp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 13.500px; }
+.jp-top { all: unset; cursor: pointer; font-size: 12px; color: var(--muted); text-decoration: underline dotted; text-underline-offset: 3px; padding: 4px 0; }
+.jp-top:hover { color: var(--accent-text); }
+.jp-years { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.jp-years button, .jp-months button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 44px; border-radius: 10px; display: grid; place-content: center; justify-items: center; text-align: center; font: 700 13.500px var(--font-mono); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.jp-years small, .jp-months small { font: 500 10.500px var(--font-body); color: var(--muted); }
+.jp-years button:hover, .jp-months button:hover { background: var(--accent-soft); }
+.jp-years button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); box-shadow: inset 0 0 0 1.500px var(--accent); }
+.jp-years button:focus-visible, .jp-months button:focus-visible, .jp-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.jp-sub { margin: 14px 0 7px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.jp-months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+.jp-months button { min-height: 40px; font: 700 12.500px var(--font-body); }
+.jp-months button[aria-current="true"] { color: var(--accent-text); box-shadow: inset 0 0 0 1.500px var(--accent); }
+body:has(.jump:not([hidden])) .toast { bottom: calc(var(--bar-h, 80px) + 66px); }
+@media (min-width: 1200px) { body:has(.jump:not([hidden])) .toast { bottom: 24px; } }
+
+/* スマホの操作メニュー（画面の下から出る） */
+.sheet { margin: auto auto 0; width: min(560px, 100vw); max-width: 100vw; border: 0; border-radius: 18px 18px 0 0; padding: 14px 14px calc(12px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; box-shadow: 0 -10px 40px rgb(0 0 0 / .25); }
+.sheet-head { display: grid; gap: 2px; padding: 2px 8px 10px; border-bottom: 1px solid var(--line); }
+.sheet-head b { font-size: 15.500px; overflow-wrap: anywhere; }
+.sheet-head small { font-size: 12.500px; color: var(--muted); }
+.sheet-list { display: grid; padding: 6px 0; }
+.sheet-b { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 6px 10px; border-radius: 12px; font-size: 15px; font-weight: 600; }
+.sheet-b svg { flex: none; width: 22px; height: 22px; color: var(--muted); }
+.sheet-b.on svg { color: var(--accent); }
+.sheet-b span { display: grid; gap: 1px; }
+.sheet-b small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.sheet-b:active { background: var(--bg); }
+.sheet-b:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sheet-close { justify-content: center; width: 100%; min-height: 46px; background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); font-size: 14px; }
+
+/* 公開ページに反映（編集ページだけ） */
+.pub-sec .bk-row { margin: 12px 0 8px; }
+.pub-st { margin: 0; font-size: 12.500px; color: var(--muted); }
+.pub-st:empty { display: none; }
+.pub-st.warn { color: var(--accent-text); font-weight: 700; }
+.pub-link { color: var(--cue); font-size: 13.500px; }
 </style>
 </head>
 <body>
@@ -1470,12 +1634,13 @@ body.dbmode .follow-sw { display: none; }
       <h1><input id="dbName" aria-label="データベース名" placeholder="非公式大空スバル歌唱データベース" readonly></h1>
       <div class="stats" id="stats"></div>
     </div>
-    <input class="search" id="q" type="search" placeholder="曲名・アーティスト・配信タイトルで検索">
+    <input class="search" id="q" type="search" placeholder="曲名・アーティスト・共演者・作品名で検索" title="スペースで区切ると、すべてに当てはまる曲を探します（例：スピッツ チェリー）">
     <div class="actions">
       <button class="btn primary" id="addBtn" hidden>＋ 配信を追加</button>
       <button class="btn" id="plBtn" hidden>再生リストから追加</button>
       <a class="btn" id="sheetLink" target="_blank" rel="noopener" hidden>スプレッドシートを開く ↗</a>
       <button class="btn" id="backupBtn" type="button" hidden>バックアップ</button>
+      <button class="btn" id="pubBtn" type="button" hidden>公開ページに反映<span class="tab-dot" id="pubDot" hidden></span></button>
     </div>
   </header>
 
@@ -1497,6 +1662,7 @@ body.dbmode .follow-sw { display: none; }
   <div class="tb-row2">
     <div class="catfilter" id="catFilter" role="group" aria-label="カテゴリーで絞り込み">
       <button type="button" data-cat="" aria-pressed="true">すべて</button>
+      <button type="button" class="fav-chip" id="favChip" aria-pressed="false" title="お気に入りの曲だけを表示します（ランダム再生も、この中から選びます）"><span aria-hidden="true">★</span><span class="fc-t">お気に入り</span><small id="favCount"></small></button>
       <button type="button" data-cat="歌枠" aria-pressed="false">歌枠</button>
       <button type="button" data-cat="歌ってみた" aria-pressed="false">歌ってみた</button>
       <button type="button" data-cat="オリジナル楽曲" aria-pressed="false">オリジナル楽曲</button>
@@ -1524,6 +1690,7 @@ body.dbmode .follow-sw { display: none; }
     <button class="player-close" id="stopBtn" type="button" title="再生をやめて、再生前の状態に戻す" aria-label="再生をやめて、再生前の状態に戻す"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
     <div class="screen" id="screen"></div>
     <div class="now">
+      <button class="fav-now" id="favNow" type="button" aria-pressed="false" title="お気に入りに入れる" aria-label="お気に入りに入れる" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.6l2.6 5.300 5.800 .800-4.200 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.200-4.100 5.800-.800z" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"></path></svg></button>
       <div class="now-head">
         <div class="now-label">♪ NOW SINGING</div>
         <div class="now-title" id="nowTitle">—</div>
@@ -1552,6 +1719,7 @@ body.dbmode .follow-sw { display: none; }
         <button class="btn vid-size" id="vidSizeBtn" type="button" aria-pressed="false" title="動画の大きさを切り替えます">動画：小</button>
         <button class="btn" id="unitBtn" aria-pressed="false" title="順番・ランダム再生の対象を切り替えます">ユニット<span class="lbl">も含む</span></button>
         <button class="btn" id="targetBtn" type="button" aria-expanded="false" title="順番・ランダム再生の対象カテゴリー">対象<span class="lbl">カテゴリー</span> ▾</button>
+        <button class="btn icon q-btn" id="queueBtn" type="button" aria-expanded="false" title="次に流れる曲" aria-label="次に流れる曲" hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M10.500 6H21M10.500 12H21M10.500 18H21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M3 2.800v6.400l4.800-3.200z" fill="currentColor"></path><circle cx="4.800" cy="12.300" r="1.500" fill="currentColor"></circle><circle cx="4.800" cy="18" r="1.500" fill="currentColor"></circle></svg><span class="q-n" id="queueN" hidden></span></button>
       </div>
       <div class="target-panel" id="targetPanel" hidden>
         <label class="check tp-link"><input type="checkbox" id="linkOpt2" checked> 画面の検索・絞り込みと連動する</label>
@@ -1567,7 +1735,20 @@ body.dbmode .follow-sw { display: none; }
       </div>
     </div>
   </div>
+  <div class="queue-panel" id="queuePanel" role="dialog" aria-label="次に流れる曲" hidden></div>
 </aside>
+
+<div class="jump" id="jump" hidden>
+  <div class="jump-panel" id="jumpPanel" role="dialog" aria-label="年へ移動" hidden></div>
+  <button type="button" class="jump-b jump-q" id="jumpSearch" title="検索欄に戻る" aria-label="検索欄に戻る"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"></path></svg><span>検索</span></button>
+  <button type="button" class="jump-b jump-y" id="jumpYear" aria-expanded="false" title="年を選んで移動します"><span id="jumpLabel"></span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+
+<dialog id="rowDlg" class="sheet" aria-labelledby="rowTitle">
+  <div class="sheet-head"><b id="rowTitle"></b><small id="rowSub"></small></div>
+  <div class="sheet-list" id="rowList"></div>
+  <button type="button" class="sheet-b sheet-close" data-row="close">閉じる</button>
+</dialog>
 
 <dialog id="aboutDlg" aria-labelledby="aboutTitle">
   <form class="dlg about-dlg" method="dialog">
@@ -1690,7 +1871,7 @@ body.dbmode .follow-sw { display: none; }
 <div class="av-tip" id="avTip" hidden></div>
 
 <script>
-(function() {
+if (!(window.google && window.google.script) && !/(^|\.)google(usercontent)?\.com$/.test(location.hostname)) (function() {
   const API = "data.json";
   const qs = p => {
     const u = new URLSearchParams;
@@ -1781,7 +1962,8 @@ window.addEventListener("error", (e => {
   };
   let loading = true;
   let view = "streams";
-  let query = "";
+  let query = "", qTimer = null;
+  let favOnly = false, favs = new Set, nextUp = [], flowBack = null, resumeInfo = null;
   let current = null;
   let ytPlayer = null, ytReady = false, ytLoading = false, pendingPlay = null;
   let pendingDelete = null;
@@ -1816,6 +1998,7 @@ window.addEventListener("error", (e => {
     db.songInfo = (db.songInfo || []).filter((x => normKey(x) !== k));
     if (info && !infoEmpty(info)) db.songInfo.push(info);
     songInfo = new Map(db.songInfo.map((x => [ normKey(x), x ])));
+    hayCache = new WeakMap;
     render();
   }
   function applySaveResult(d) {
@@ -1842,6 +2025,7 @@ window.addEventListener("error", (e => {
     }))));
     songInfo = new Map((db.songInfo || []).map((x => [ normKey(x), x ])));
     buildMemberIndex();
+    hayCache = new WeakMap;
     $("errBanner").hidden = true;
     if (current && !db.streams.some((s => s.id === current.streamId))) {
       current = null;
@@ -1849,6 +2033,7 @@ window.addEventListener("error", (e => {
     }
     render();
     tryInitialLink();
+    readLast();
     if (db.canEdit && !ghChecked) {
       ghChecked = true;
       checkGitHub();
@@ -1861,6 +2046,8 @@ window.addEventListener("error", (e => {
   const GH_HOWTO_HTML = `<details class="gh-howto"><summary>トークンの差し替え方</summary><ol>\n  <li>GitHub の「Settings」→「Developer settings」→「Personal access tokens」→「Fine-grained tokens」で新しいトークンを作る（対象はこのリポジトリだけ、「Contents」を「Read and write」）</li>\n  <li>Apps Script の「プロジェクトの設定」→「スクリプト プロパティ」の <code>GITHUB_TOKEN</code> を、新しいトークンに貼り替える</li>\n  <li>この帯の「今すぐ送る」を押す</li></ol></details>`;
   function renderGh(st) {
     const b = $("ghBanner");
+    ghState = st || null;
+    syncPub();
     if (!st) {
       b.hidden = true;
       return;
@@ -1918,6 +2105,9 @@ window.addEventListener("error", (e => {
   function fetchData() {
     callServer("getData").then((d => {
       gotServer = true;
+      const same = !!localJson && localJson === JSON.stringify(d);
+      localJson = "";
+      if (same) return;
       saveLocalCopy(d);
       applyData(d);
     }), (err => {
@@ -1925,7 +2115,10 @@ window.addEventListener("error", (e => {
     }));
   }
   const LOCAL_KEY = "utawaku-data";
-  let fromLocal = false;
+  let fromLocal = false, localJson = "";
+  const plainJson = d => JSON.stringify(Object.assign({}, d, {
+    savedAt: undefined
+  }));
   function saveLocalCopy(d) {
     try {
       if (!d || !Array.isArray(d.streams)) return;
@@ -1986,6 +2179,7 @@ window.addEventListener("error", (e => {
       const d = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
       if (d && Array.isArray(d.streams)) {
         fromLocal = true;
+        localJson = plainJson(d);
         applyData(d);
         return;
       }
@@ -1993,6 +2187,7 @@ window.addEventListener("error", (e => {
     idbRun("readonly", (st => st.get(LOCAL_KEY))).then((d => {
       if (gotServer || fromLocal || !d || !Array.isArray(d.streams)) return;
       fromLocal = true;
+      localJson = plainJson(d);
       applyData(d);
     })).catch((() => {}));
   }
@@ -2335,8 +2530,28 @@ window.addEventListener("error", (e => {
   }
   const orderSeg = () => `<span class="seg" role="group" aria-label="並び順"><button type="button" data-sorder="new" aria-pressed="${streamOrder === "new"}">新しい順</button><button type="button" data-sorder="old" aria-pressed="${streamOrder === "old"}">古い順</button></span>`;
   const fold = t => String(t || "").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, (c => String.fromCharCode(c.charCodeAt(0) - 96)));
+  const foldMemo = new Map;
+  function foldC(t) {
+    t = String(t || "");
+    let v = foldMemo.get(t);
+    if (v === undefined) {
+      v = fold(t);
+      if (foldMemo.size > 2e4) foldMemo.clear();
+      foldMemo.set(t, v);
+    }
+    return v;
+  }
+  let termsFor = null, termsList = [];
+  function queryTerms() {
+    if (termsFor !== query) {
+      termsFor = query;
+      termsList = [ ...new Set(fold(query).split(/\s+/).filter(Boolean)) ];
+    }
+    return termsList;
+  }
+  const hasTerm = (str, t) => foldC(str).includes(t);
   function matches(str) {
-    return fold(str).includes(fold(query));
+    return queryTerms().every((t => hasTerm(str, t)));
   }
   const ROMA = {
     "きゃ": "kya",
@@ -2493,14 +2708,65 @@ window.addEventListener("error", (e => {
     if (inf && inf.yomi) return fold(inf.yomi).replace(/[^ぁ-ゖ]/g, "");
     return HAS_KANJI.test(x.title || "") ? "" : fold(x.title).replace(/[^ぁ-ゖ]/g, "");
   }
-  function songHit(x) {
-    if (matches(x.title) || matches(x.artist)) return true;
-    const inf = songInfo.get(normKey(x));
-    if (inf && (matches(inf.yomi) || matches(inf.alias))) return true;
-    const q = fold(query);
-    if (!/^[a-z][a-z\s'\-]+$/.test(q)) return false;
-    const rq = romaCanon(q), rd = readingOf(x, inf);
-    return rq.length >= 2 && !!rd && kanaRoma(rd).includes(rq);
+  let hayCache = new WeakMap;
+  function hayOf(x) {
+    let h = hayCache.get(x);
+    if (h) return h;
+    const inf = infoOf(x) || {}, rd = readingOf(x, inf);
+    h = {
+      base: fold([ x.title, x.artist, inf.yomi, inf.alias ].filter(Boolean).join("\n")),
+      roma: rd ? kanaRoma(rd) : "",
+      tie: fold(inf.tieup || ""),
+      tieText: String(inf.tieup || "").trim(),
+      mem: withOf(x).map((n => {
+        const m = memberOf(n);
+        return {
+          name: n,
+          hay: fold([ n ].concat(m && m.alias || []).join("\n")).replace(/[\u200b-\u200f\u2060\ufeff]/g, "")
+        };
+      }))
+    };
+    hayCache.set(x, h);
+    return h;
+  }
+  function songTerm(x, t) {
+    const h = hayOf(x);
+    if (h.base.includes(t)) return "song";
+    if (h.roma && /^[a-z][a-z'\-]+$/.test(t)) {
+      const rq = romaCanon(t);
+      if (rq.length >= 2 && h.roma.includes(rq)) return "song";
+    }
+    if (h.mem.some((m => m.hay.includes(t)))) return "member";
+    if (h.tie && h.tie.includes(t)) return "tie";
+    return "";
+  }
+  function songMatch(s, x) {
+    let own = false;
+    return queryTerms().every((t => {
+      if (songTerm(x, t)) return own = true;
+      return hasTerm(s.title, t);
+    })) && own;
+  }
+  const perfMember = (r, t) => r.perfs.find((p => hayOf(p.s.songs[p.i]).mem.some((m => m.hay.includes(t)))));
+  function rowMatch(r) {
+    return queryTerms().every((t => songTerm(r, t) || perfMember(r, t)));
+  }
+  function whyHtml(xs, noTie) {
+    const names = [], ties = [];
+    queryTerms().forEach((t => {
+      if (xs.some((x => songTerm(x, t) === "song"))) return;
+      xs.forEach((x => {
+        const h = hayOf(x), k = songTerm(x, t);
+        if (k === "member") h.mem.forEach((m => {
+          if (m.hay.includes(t) && !names.includes(m.name)) names.push(m.name);
+        }));
+        if (k === "tie" && !ties.includes(h.tieText)) ties.push(h.tieText);
+      }));
+    }));
+    const out = [];
+    if (names.length) out.push("共演：" + names.join("、"));
+    if (ties.length && !noTie) out.push(ties.join("、"));
+    return out.length ? `<span class="s-why" title="${esc(out.join(" / "))}">${esc(out.join(" / "))}</span>` : "";
   }
   let songHistory = new Map;
   let songInfo = new Map;
@@ -2595,6 +2861,7 @@ window.addEventListener("error", (e => {
     $("plBtn").hidden = !db.canEdit;
     $("sheetLink").hidden = !db.canEdit || !db.sheetUrl;
     $("backupBtn").hidden = !db.canEdit;
+    syncPub();
     if (db.sheetUrl) $("sheetLink").href = db.sheetUrl;
     $("dbName").readOnly = !db.canEdit;
     buildSongHistory();
@@ -2612,6 +2879,8 @@ window.addEventListener("error", (e => {
     if (view === "streams" && focusStream && !loading) $("list").insertAdjacentHTML("afterbegin", `<div class="focus-bar"><span>リンクで開いた配信だけを表示しています。</span><button class="btn" type="button" data-focus-clear>すべての配信を表示</button></div>`);
     markPlaying();
     syncHistory();
+    syncFavChip();
+    syncJump(true);
   }
   function renderStreams() {
     const list = $("list");
@@ -2642,15 +2911,18 @@ window.addEventListener("error", (e => {
       songs.forEach((x => {
         if (x.follower) x.no = songs[partGroup(s, x.i)[0]].no;
       }));
-      const medHit = x => isMedHead(x) && medItems(s, x.i).some((j => songHit(s.songs[j])));
-      const shown = (titleHit ? songs : songs.filter((x => !isMemo(x) && !x.inMed && (songHit(x) || medHit(x))))).filter((x => !x.inMed));
-      if (!titleHit && !shown.length) continue;
+      const medHits = x => isMedHead(x) ? medItems(s, x.i).filter((j => songMatch(s, s.songs[j]))) : [];
+      let shown = (titleHit ? songs : songs.filter((x => !isMemo(x) && !x.inMed && (songMatch(s, s.songs[x.i]) || medHits(x).length)))).filter((x => !x.inMed));
+      if (favOnly && !focusStream) shown = shown.filter((x => !isMemo(x) && isFav(s, x.i)));
+      if ((!titleHit || favOnly && !focusStream) && !shown.length) continue;
+      const why = x => titleHit ? "" : whyHtml([ s.songs[x.i] ].concat(medHits(x).map((j => s.songs[j]))));
+      const partly = query && !titleHit || favOnly && !focusStream;
       const d = dateParts(s.date);
       const confirming = pendingDelete === s.id;
-      html.push(`\n      <article class="stream" data-id="${esc(s.id)}">\n        <div class="stream-head">\n          <div class="stub"><div class="y">${d.y}</div><div class="md">${d.md}</div><div class="hm">${d.hm}</div></div>\n          ${s.sample ? `<button class="thumb ph" data-play="${esc(s.id)}" data-i="-1" aria-label="${esc(s.title)} を最初から再生">サムネイル</button>` : !canPlayStream(s) ? `<span class="thumb off${!s.thumb && (s.private || isOther(s)) ? " ph" : ""}" title="${esc(s.private ? "非公開のため再生できません" : catOf(s) === "有料ライブ" ? "有料ライブのため再生できません" : siteName(s) + " の動画のため再生できません")}">\n                 ${s.thumb || !(s.private || isOther(s)) ? `<img src="${esc(s.thumb || thumbUrl(s))}" alt="" loading="lazy" onerror="this.remove()">` : esc(s.private ? "非公開" : siteName(s))}\n                 <span class="play-badge">${s.private ? "非公開" : catOf(s) === "有料ライブ" ? "有料" : "外部"}</span>\n               </span>` : `<button class="thumb${!s.thumb && (s.private || isOther(s)) ? " ph" : ""}" data-play="${esc(s.id)}" data-i="-1" aria-label="${esc(s.title)} を最初から再生">\n                 ${s.thumb || !(s.private || isOther(s)) ? `<img src="${esc(s.thumb || thumbUrl(s))}" alt="" loading="lazy" onerror="this.remove()">` : esc(s.private ? "非公開" : siteName(s))}\n                 <span class="play-badge">▶ 最初から</span>\n               </button>`}\n          <div class="stream-info">\n            <h2 class="stream-title">${s.sample || canPlayStream(s) ? `<button data-play="${esc(s.id)}" data-i="-1">${esc(s.title)}</button>` : `<span>${esc(s.title)}</span>`}</h2>\n            <div class="stream-meta">\n              ${s.sample ? '<span class="tag">サンプル</span>' : ""}\n              ${songCount(s) || !s.songs.length ? `<span>${songCount(s)}曲</span>` : ""}\n              ${s.private ? '<span class="tag private">非公開</span>' : ""}\n              ${catOf(s) !== "歌枠" ? `<span class="tag cat" data-cat="${esc(catOf(s))}">${esc(catOf(s))}</span>` : ""}\n              ${s.members ? '<span class="tag members">メンバー限定</span>' : ""}\n              ${db.canEdit && rawCat(s) === "オリジナル楽曲" && hasUnitSong(s) ? `<button type="button" class="btn ghost" data-solo="${esc(s.id)}" title="${isSolo(s) ? "共演・ユニットの印がある動画として「ユニット楽曲」に戻します" : "共演者がいても、スバルのオリジナル曲として「オリジナル楽曲」に入れます"}">${isSolo(s) ? "ユニット楽曲に戻す" : "ユニット扱いから外す"}</button>` : ""}\n              ${s.sample || s.private ? "" : `${isDrive(s) ? '<span class="tag drive">Drive</span>' : ""}${isOther(s) ? `<span class="tag drive">${esc(siteName(s))}</span>` : ""}<a href="${esc(watchUrl(s))}" target="_blank" rel="noopener">${isOther(s) ? "サイトで開く" : isDrive(s) ? "Driveで開く" : "YouTubeで開く"} ↗</a>`}\n              ${s.sample ? "" : `<button type="button" class="share-btn" data-share="${esc(s.id)}" title="この配信を開くリンクをコピーします">${LINK_ICON}リンクをコピー</button>`}\n              ${!db.canEdit ? "" : confirming ? `<span class="confirm">削除しますか？ <button class="btn ghost danger" data-del-yes="${esc(s.id)}">削除</button><button class="btn ghost" data-del-no>やめる</button></span>` : `<button class="btn ghost" data-edit="${esc(s.id)}">編集</button><button class="btn ghost" data-del="${esc(s.id)}">削除</button>`}\n            </div>\n          </div>\n        </div>\n        ${shown.length ? `<details class="setwrap" data-sid="${esc(s.id)}" ${isOpen(s) ? "open" : ""}>\n          <summary><span class="open-label">セットリスト（${query && !titleHit ? `一致 ${shown.length}曲 / ` : ""}${listCount(s) ? listCount(s) + "曲" : "コメントのみ"}）</span><span class="close-label">セットリストを閉じる</span><span class="chev" aria-hidden="true"></span></summary>\n          ${offNote(s)}\n          <ol class="setlist">${shown.map((x => isMemo(x) ? `\n          <li class="song memo">\n            <span class="no"></span>\n            <span class="memo-text">${esc(x.title)}</span>\n          </li>` : `\n          <li class="song${isMedHead(x) ? " medrow" : ""}${x.cut ? " cut" : !canPlaySong(s, x.i) ? " off" : ""}" data-sid="${esc(s.id)}" data-i="${x.i}">\n            <span class="no${x.follower ? " no-follow" : ""}"><span>${x.no}</span></span>\n            <span class="s-main${withOf(x).length ? " has-av" : ""}">\n              <span class="s-line">\n                <span class="s-title">${x.cut ? `<span class="name-cut sl-title" title="${esc(x.title)}"><span class="mq"><span class="mq-text">${esc(x.title)}</span></span></span>` : !canPlaySong(s, x.i) ? `<span class="name-off sl-title" title="${esc(x.title)}（再生できません）"><span class="mq"><span class="mq-text">${esc(x.title)}</span></span></span>` : `<button class="name sl-title" data-play="${esc(s.id)}" data-i="${x.i}" title="${esc(x.title)}"><span class="mq"><span class="mq-text">${esc(x.title)}</span></span></button>`}</span>\n                ${songTags(x, "s-tags tags-wide", s)}\n              </span>\n              ${x.artist || songTags(x, "", s) ? `<span class="s-sub${x.artist ? "" : " no-artist"}">${x.artist ? `<span class="s-info" title="${esc(artistFull(x.artist))}"><span class="s-artist">${esc(artistShort(x.artist))}</span></span>` : ""}${songTags(x, "s-tags tags-narrow", s)}</span>` : ""}\n              ${withOf(x).length ? `<span class="s-av">${avatarsHtml(withOf(x))}</span>` : ""}\n              ${isMedHead(x) ? medListHtml(s, x.i) : ""}\n            </span>\n            ${!x.cut && !isMedHead(x) && songHistory.has(normKey(x)) ? `<button type="button" class="s-more" data-song-info="${esc(normKey(x))}" title="「${esc(x.title)}」の詳細（歌唱回数・歌った記録）を開く" aria-label="曲の詳細を開く">i</button>` : ""}\n          </li>`)).join("")}</ol>\n        </details>` : `<div class="empty-set">セットリスト未登録</div>`}\n      </article>`);
+      html.push(`\n      <article class="stream" data-id="${esc(s.id)}" data-ym="${esc(String(s.date || "").slice(0, 7))}">\n        <div class="stream-head">\n          <div class="stub"><div class="y">${d.y}</div><div class="md">${d.md}</div><div class="hm">${d.hm}</div></div>\n          ${s.sample ? `<button class="thumb ph" data-play="${esc(s.id)}" data-i="-1" aria-label="${esc(s.title)} を最初から再生">サムネイル</button>` : !canPlayStream(s) ? `<span class="thumb off${!s.thumb && (s.private || isOther(s)) ? " ph" : ""}" title="${esc(s.private ? "非公開のため再生できません" : catOf(s) === "有料ライブ" ? "有料ライブのため再生できません" : siteName(s) + " の動画のため再生できません")}">\n                 ${s.thumb || !(s.private || isOther(s)) ? `<img src="${esc(s.thumb || thumbUrl(s))}" alt="" loading="lazy" onerror="this.remove()">` : esc(s.private ? "非公開" : siteName(s))}\n                 <span class="play-badge">${s.private ? "非公開" : catOf(s) === "有料ライブ" ? "有料" : "外部"}</span>\n               </span>` : `<button class="thumb${!s.thumb && (s.private || isOther(s)) ? " ph" : ""}" data-play="${esc(s.id)}" data-i="-1" aria-label="${esc(s.title)} を最初から再生">\n                 ${s.thumb || !(s.private || isOther(s)) ? `<img src="${esc(s.thumb || thumbUrl(s))}" alt="" loading="lazy" onerror="this.remove()">` : esc(s.private ? "非公開" : siteName(s))}\n                 <span class="play-badge">▶ 最初から</span>\n               </button>`}\n          <div class="stream-info">\n            <h2 class="stream-title">${s.sample || canPlayStream(s) ? `<button data-play="${esc(s.id)}" data-i="-1">${esc(s.title)}</button>` : `<span>${esc(s.title)}</span>`}</h2>\n            <div class="stream-meta">\n              ${s.sample ? '<span class="tag">サンプル</span>' : ""}\n              ${songCount(s) || !s.songs.length ? `<span>${songCount(s)}曲</span>` : ""}\n              ${s.private ? '<span class="tag private">非公開</span>' : ""}\n              ${catOf(s) !== "歌枠" ? `<span class="tag cat" data-cat="${esc(catOf(s))}">${esc(catOf(s))}</span>` : ""}\n              ${s.members ? '<span class="tag members">メンバー限定</span>' : ""}\n              ${db.canEdit && rawCat(s) === "オリジナル楽曲" && hasUnitSong(s) ? `<button type="button" class="btn ghost" data-solo="${esc(s.id)}" title="${isSolo(s) ? "共演・ユニットの印がある動画として「ユニット楽曲」に戻します" : "共演者がいても、スバルのオリジナル曲として「オリジナル楽曲」に入れます"}">${isSolo(s) ? "ユニット楽曲に戻す" : "ユニット扱いから外す"}</button>` : ""}\n              ${s.sample || s.private ? "" : `${isDrive(s) ? '<span class="tag drive">Drive</span>' : ""}${isOther(s) ? `<span class="tag drive">${esc(siteName(s))}</span>` : ""}<a href="${esc(watchUrl(s))}" target="_blank" rel="noopener">${isOther(s) ? "サイトで開く" : isDrive(s) ? "Driveで開く" : "YouTubeで開く"} ↗</a>`}\n              ${s.sample ? "" : `<button type="button" class="share-btn" data-share="${esc(s.id)}" title="この配信を開くリンクをコピーします">${LINK_ICON}リンクをコピー</button>`}\n              ${!db.canEdit ? "" : confirming ? `<span class="confirm">削除しますか？ <button class="btn ghost danger" data-del-yes="${esc(s.id)}">削除</button><button class="btn ghost" data-del-no>やめる</button></span>` : `<button class="btn ghost" data-edit="${esc(s.id)}">編集</button><button class="btn ghost" data-del="${esc(s.id)}">削除</button>`}\n            </div>\n          </div>\n        </div>\n        ${shown.length ? `<details class="setwrap" data-sid="${esc(s.id)}" ${isOpen(s) ? "open" : ""}>\n          <summary><span class="open-label">セットリスト（${partly ? `${favOnly && !focusStream ? "★ " : "一致 "}${shown.length}曲 / ` : ""}${listCount(s) ? listCount(s) + "曲" : "コメントのみ"}）</span><span class="close-label">セットリストを閉じる</span><span class="chev" aria-hidden="true"></span></summary>\n          ${offNote(s)}\n          <ol class="setlist">${shown.map((x => isMemo(x) ? `\n          <li class="song memo">\n            <span class="no"></span>\n            <span class="memo-text">${esc(x.title)}</span>\n          </li>` : `\n          <li class="song${isMedHead(x) ? " medrow" : ""}${x.cut ? " cut" : !canPlaySong(s, x.i) ? " off" : ""}${isFav(s, x.i) ? " fav" : ""}" data-sid="${esc(s.id)}" data-i="${x.i}">\n            <span class="no${x.follower ? " no-follow" : ""}"><span>${x.no}</span></span>\n            <span class="s-main${withOf(x).length ? " has-av" : ""}">\n              <span class="s-line">\n                <span class="s-title">${x.cut ? `<span class="name-cut sl-title" title="${esc(x.title)}"><span class="mq"><span class="mq-text">${esc(x.title)}</span></span></span>` : !canPlaySong(s, x.i) ? `<span class="name-off sl-title" title="${esc(x.title)}（再生できません）"><span class="mq"><span class="mq-text">${esc(x.title)}</span></span></span>` : `<button class="name sl-title" data-play="${esc(s.id)}" data-i="${x.i}" title="${esc(x.title)}"><span class="mq"><span class="mq-text">${esc(x.title)}</span></span></button>`}</span>\n                ${songTags(x, "s-tags tags-wide", s)}\n              </span>\n              ${x.artist || songTags(x, "", s) ? `<span class="s-sub${x.artist ? "" : " no-artist"}">${x.artist ? `<span class="s-info" title="${esc(artistFull(x.artist))}"><span class="s-artist">${esc(artistShort(x.artist))}</span></span>` : ""}${songTags(x, "s-tags tags-narrow", s)}</span>` : ""}\n              ${partly && query ? why(x) : ""}${withOf(x).length ? `<span class="s-av">${avatarsHtml(withOf(x))}</span>` : ""}\n              ${isMedHead(x) ? medListHtml(s, x.i) : ""}\n            </span>\n            ${!canHover ? !x.cut && (canPlaySong(s, x.i) || !isMedHead(x) && songHistory.has(normKey(x))) ? `<button type="button" class="s-more dots" data-rowmenu="${esc(s.id)}" data-i="${x.i}" title="「${esc(x.title)}」の操作" aria-label="「${esc(x.title)}」の操作を開く"></button>` : "" : !x.cut && !isMedHead(x) && songHistory.has(normKey(x)) ? `<button type="button" class="s-more" data-song-info="${esc(normKey(x))}" title="「${esc(x.title)}」の詳細（歌唱回数・歌った記録）を開く" aria-label="曲の詳細を開く">i</button>` : ""}\n          </li>`)).join("")}</ol>\n        </details>` : `<div class="empty-set">セットリスト未登録</div>`}\n      </article>`);
     }
     $("orderSlot").innerHTML = focusStream ? "" : `<span class="lab">並び順</span>${orderSeg()}`;
-    list.innerHTML = html.length ? html.join("") : `<div class="empty">「${esc(query)}」に一致する曲・配信はありません。</div>`;
+    list.innerHTML = html.length ? html.join("") : favOnly && !favs.size ? `<div class="empty">お気に入りは、まだありません。<br>${canHover ? "曲にマウスを乗せると出る ☆ を押すと" : "曲の右の「…」を押して「お気に入りに入れる」を選ぶと"}、ここに集まります。</div>` : `<div class="empty">${favOnly ? "お気に入りの中に、" : ""}${query ? `「${esc(query)}」に一致する曲・配信` : "表示できる曲"}はありません。</div>`;
   }
   function splitArtists(t) {
     t = String(t || "").trim();
@@ -2787,8 +3059,17 @@ window.addEventListener("error", (e => {
         const c = catOf(p.s);
         cn[c] = (cn[c] || 0) + 1;
       }));
-      return `<tr data-key="${esc(normKey(r))}">\n        <td class="c-rk">${ri + 1}</td>\n        <td class="c-jk"><span class="jk">${jk ? `<img src="${esc(jk)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "♪"}</span></td>\n        <td class="c-ti"><button type="button" class="ti" data-song-open="${ri}" title="この曲の詳細を開く">${esc(r.title)}</button><div class="ar">${r.artist ? `<span title="${esc(artistFull(r.artist))}">${esc(artistShort(r.artist))}</span>` : ""}${typeTagsHtml(r)}</div></td>\n        <td class="c-n">${n}回<span class="nbar" style="width:${Math.round(n / mx * 64)}px"></span></td>\n        <td class="c-d c-first">${fd ? fmtDay(fd) : "—"}</td>\n        <td class="c-d">${last ? fmtDay(last) + `<small${old ? ' class="old"' : ""}>${agoText(last)}</small>` : "—"}</td>\n        <td class="c-cat">${CATS.filter((c => cn[c])).map((c => `<span>${c !== "歌枠" ? `<span class="cat-dot" data-cat="${esc(c)}"></span>` : ""}${SHORTC[c] || esc(c)} ${cn[c]}</span>`)).join("")}</td>\n        <td class="c-pb">${latest ? `<button type="button" class="pb" data-play="${esc(latest.s.id)}" data-i="${playIdx(latest.s, latest.i)}" title="${isRelease(latest.s) ? "この曲の動画を再生" : "最新の歌唱を再生"}（${fmtDay(latest.s.date)}）" aria-label="${isRelease(latest.s) ? "この曲の動画を再生" : "最新の歌唱を再生"}">▶</button>` : ""}</td>\n      </tr>`;
+      return `<tr data-key="${esc(normKey(r))}">\n        <td class="c-rk">${ri + 1}</td>\n        <td class="c-jk"><span class="jk">${jk ? `<img src="${esc(jk)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "♪"}</span></td>\n        <td class="c-ti"><button type="button" class="ti" data-song-open="${ri}" title="この曲の詳細を開く">${esc(r.title)}</button><div class="ar">${r.artist ? `<span title="${esc(artistFull(r.artist))}">${esc(artistShort(r.artist))}</span>` : ""}${typeTagsHtml(r)}${query ? rowWhy(r) : ""}</div></td>\n        <td class="c-n">${n}回<span class="nbar" style="width:${Math.round(n / mx * 64)}px"></span></td>\n        <td class="c-d c-first">${fd ? fmtDay(fd) : "—"}</td>\n        <td class="c-d">${last ? fmtDay(last) + `<small${old ? ' class="old"' : ""}>${agoText(last)}</small>` : "—"}</td>\n        <td class="c-cat">${CATS.filter((c => cn[c])).map((c => `<span>${c !== "歌枠" ? `<span class="cat-dot" data-cat="${esc(c)}"></span>` : ""}${SHORTC[c] || esc(c)} ${cn[c]}</span>`)).join("")}</td>\n        <td class="c-pb">${latest ? `<button type="button" class="pb" data-play="${esc(latest.s.id)}" data-i="${playIdx(latest.s, latest.i)}" title="${isRelease(latest.s) ? "この曲の動画を再生" : "最新の歌唱を再生"}（${fmtDay(latest.s.date)}）" aria-label="${isRelease(latest.s) ? "この曲の動画を再生" : "最新の歌唱を再生"}">▶</button>` : ""}</td>\n      </tr>`;
     })).join("")}\n  </tbody></table>`;
+  }
+  function rowWhy(r, noTie) {
+    const xs = [ r ];
+    queryTerms().forEach((t => {
+      if (songTerm(r, t)) return;
+      const p = perfMember(r, t);
+      if (p) xs.push(p.s.songs[p.i]);
+    }));
+    return whyHtml(xs, noTie);
   }
   function sortBarHtml() {
     const years = [ ...new Set(db.streams.map(yearOf).filter((y => /^\d{4}$/.test(y)))) ].sort().reverse();
@@ -2808,6 +3089,7 @@ window.addEventListener("error", (e => {
       if (!isCounted(s, i)) return;
       const k = normKey(x);
       if (relKeys ? !relKeys.has(k) : !inFilter(s)) return;
+      if (favOnly && !isFav(s, i)) return;
       if (songYear && yearOf(s) !== songYear) return;
       if (!map.has(k)) map.set(k, {
         title: x.title,
@@ -2821,7 +3103,7 @@ window.addEventListener("error", (e => {
         i: i
       });
     }));
-    let rows = [ ...map.values() ].filter((r => (!query || songHit(r)) && (!songTypeFilter || typesOf(r).includes(songTypeFilter))));
+    let rows = [ ...map.values() ].filter((r => (!query || rowMatch(r)) && (!songTypeFilter || typesOf(r).includes(songTypeFilter))));
     rows.forEach((r => {
       r.hist = songHistory.get(normKey(r)) || {
         first: {
@@ -2854,7 +3136,7 @@ window.addEventListener("error", (e => {
       const rd = r.hist.release;
       return `<div class="songmeta"><span>歌唱 <b>${sungCount(r.perfs)}</b> 回${songYear ? `（${songYear}年）` : ""}</span>${rd ? `<span>発表 <b>${fmtDay(rd)}</b></span>` : ""}${firstPart}${toggle}${last ? `<span>最終 <b>${fmtDay(last)}</b> <span class="ago${old ? " old" : ""}">（${agoText(last)}）</span></span>` : ""}</div>`;
     };
-    const conds = [ catFilter, songYear ? songYear + "年" : "", query ? "「" + $("q").value.trim() + "」" : "" ].filter(Boolean);
+    const conds = [ favOnly ? "★ お気に入り" : "", catFilter, songYear ? songYear + "年" : "", query ? "「" + $("q").value.trim() + "」" : "" ].filter(Boolean);
     const fnote = conds.length && rows.length ? `<div class="filter-note"><span class="fn-cond">${catFilter && catFilter !== "歌枠" ? `<span class="cat-dot" data-cat="${esc(catFilter)}"></span>` : ""}${esc(conds.join("・"))}</span><span><b>${rows.length}</b> 曲 ／ 歌唱 <b>${rows.reduce(((n, r) => n + sungCount(r.perfs)), 0)}</b> 回</span><button type="button" class="btn ghost" data-filter-clear>絞り込みを解除</button></div>` : "";
     if (songView === "table" && rows.length) {
       $("list").innerHTML = profileHtml() + sortBarHtml() + bar + tbar + ybar + fnote + songTableHtml(rows);
@@ -2865,7 +3147,7 @@ window.addEventListener("error", (e => {
       const inf = infoOf(r);
       const sa = songArt(r, inf), jk = sa.jk, jkLink = sa.link;
       const jkImg = jk ? `<img src="${esc(jk)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
-      return `\n    <div class="songrow${jk ? " has-art" : ""}">\n      ${jk ? jkLink ? `<a class="jacket" href="${esc(jkLink)}" target="_blank" rel="noopener" title="${sa.tip}">${jkImg}</a>` : `<span class="jacket">${jkImg}</span>` : ""}\n      <div class="songrow-body">\n      <div class="songrow-head">\n        <div class="songrow-main"><button type="button" class="songrow-title" data-song-open="${ri}" title="この曲の詳細を開く">${esc(r.title)}</button>${r.artist || typesOf(r).length || extIcons(r, inf) ? `<span class="s-info"${r.artist ? ` title="${esc(artistFull(r.artist))}"` : ""}>${r.artist ? `<span class="s-artist">${esc(artistShort(r.artist))}</span>` : ""}${typeTagsHtml(r)}${extIcons(r, inf)}</span>` : ""}</div>\n        <span class="songrow-side">${db.canEdit ? `<label class="hide-opt" title="この曲の記録をすべてコメント行に変えて、曲一覧と集計から外します"><input type="checkbox" data-song-hide="${ri}"> <span class="lbl-long">曲一覧から</span>外す</label><button class="btn ghost" type="button" data-song-edit="${ri}">編集</button>` : ""}<span class="count" title="歌唱 ${sungCount(r.perfs)} 回${songYear ? `（${songYear}年）` : ""}"><b>${sungCount(r.perfs)}</b>回</span></span>\n      </div>\n      ${inf && inf.tieup ? `<div class="tieup"><span class="tl">タイアップ</span><span class="tt">${esc(inf.tieup)}</span></div>` : ""}\n      ${inf && inf.links && inf.links.length ? `<div class="rel-links"><span class="tl">関連</span>${inf.links.map((a => `<a href="${esc(a.url)}" target="_blank" rel="noopener" title="${esc(a.url)}">${esc(a.label || linkHost(a.url))} ↗</a>`)).join("")}</div>` : ""}\n      ${meta(r, inf)}\n      ${catMix(r)}\n      <div class="perfs">${r.perfs.map((p => p.s.songs[p.i].cut ? `<span class="perf cut" title="${esc(p.s.title)}（${esc(p.s.songs[p.i].cutNote || CUT_NOTE_DEFAULT)}）">${dateParts(p.s.date).short}<span class="perf-tag">削除</span></span>` : perfChip(p))).join("")}</div>\n      </div>\n    </div>`;
+      return `\n    <div class="songrow${jk ? " has-art" : ""}">\n      ${jk ? jkLink ? `<a class="jacket" href="${esc(jkLink)}" target="_blank" rel="noopener" title="${sa.tip}">${jkImg}</a>` : `<span class="jacket">${jkImg}</span>` : ""}\n      <div class="songrow-body">\n      <div class="songrow-head">\n        <div class="songrow-main"><button type="button" class="songrow-title" data-song-open="${ri}" title="この曲の詳細を開く">${esc(r.title)}</button>${r.artist || typesOf(r).length || extIcons(r, inf) ? `<span class="s-info"${r.artist ? ` title="${esc(artistFull(r.artist))}"` : ""}>${r.artist ? `<span class="s-artist">${esc(artistShort(r.artist))}</span>` : ""}${typeTagsHtml(r)}${extIcons(r, inf)}</span>` : ""}${query ? rowWhy(r, true) : ""}</div>\n        <span class="songrow-side">${db.canEdit ? `<label class="hide-opt" title="この曲の記録をすべてコメント行に変えて、曲一覧と集計から外します"><input type="checkbox" data-song-hide="${ri}"> <span class="lbl-long">曲一覧から</span>外す</label><button class="btn ghost" type="button" data-song-edit="${ri}">編集</button>` : ""}<span class="count" title="歌唱 ${sungCount(r.perfs)} 回${songYear ? `（${songYear}年）` : ""}"><b>${sungCount(r.perfs)}</b>回</span></span>\n      </div>\n      ${inf && inf.tieup ? `<div class="tieup"><span class="tl">タイアップ</span><span class="tt">${esc(inf.tieup)}</span></div>` : ""}\n      ${inf && inf.links && inf.links.length ? `<div class="rel-links"><span class="tl">関連</span>${inf.links.map((a => `<a href="${esc(a.url)}" target="_blank" rel="noopener" title="${esc(a.url)}">${esc(a.label || linkHost(a.url))} ↗</a>`)).join("")}</div>` : ""}\n      ${meta(r, inf)}\n      ${catMix(r)}\n      <div class="perfs">${r.perfs.map((p => p.s.songs[p.i].cut ? `<span class="perf cut" title="${esc(p.s.title)}（${esc(p.s.songs[p.i].cutNote || CUT_NOTE_DEFAULT)}）">${dateParts(p.s.date).short}<span class="perf-tag">削除</span></span>` : perfChip(p))).join("")}</div>\n      </div>\n    </div>`;
     })).join("") : `<div class="empty">${query ? `「${esc(query)}」に一致する曲はありません。` : songYear ? `${songYear}年に歌った曲はありません。` : "まだ曲が登録されていません。"}</div>`);
   }
   const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
@@ -3163,7 +3445,7 @@ window.addEventListener("error", (e => {
       const why = x.cut ? x.cutNote || CUT_NOTE_DEFAULT : s.private ? "非公開のため再生できません" : catOf(s) === "有料ライブ" ? "有料ライブのため再生できません" : isOther(s) ? siteName(s) + " の動画のため再生できません" : "再生できません";
       const th = s.thumb || !(s.private || isOther(s)) ? `<img src="${esc(s.thumb || thumbUrl(s))}" alt="" loading="lazy" onerror="this.remove()">` : esc(s.private ? "非公開" : siteName(s));
       const inner = `<span class="pb" aria-hidden="true">▶</span><span class="d">${fmtDay(s.date)}</span><span class="th">${th}</span>\n      <span class="t"><span class="t1">${esc(s.title)}</span><span class="t2"><span class="d2">${fmtDay(s.date)}</span><span class="dt-cat" data-cat="${esc(catOf(s))}">${esc(catOf(s))}</span>${s.private ? '<span class="tag private">非公開</span>' : ""}${s.members ? '<span class="tag members">メンバー限定</span>' : ""}${isRelease(s) ? '<span class="dt-cat rel-c" title="発表した動画。歌唱回数には数えません">MV</span>' : ""}${med ? `<span class="dt-cat med-c" title="${esc(med.title)}">メドレー</span>` : ""}${isFirstPerf(s, p.i) ? '<span class="first-tag">初披露</span>' : ""}${x.unit ? `<span class="unit-tag${withOf(x).length ? " has-with" : ""}">ユニット</span>` : ""}${ok ? "" : `<span>${esc(why)}</span>`}</span></span>\n      <span class="dt-av">${avatarsHtml(withOf(x), "lg")}</span>`;
-      return ok ? `<button type="button" class="dt-row has-av" data-play="${esc(s.id)}" data-i="${pi}" title="${med ? "メドレー「" + esc(med.title) + "」を最初から再生" : "この回を再生"}">${inner}</button>` : `<div class="dt-row has-av off">${inner}</div>`;
+      return ok ? perfRow(s, pi, `<button type="button" class="dt-row has-av" data-play="${esc(s.id)}" data-i="${pi}" title="${med ? "メドレー「" + esc(med.title) + "」を最初から再生" : "この回を再生"}">${inner}</button>`) : `<div class="dt-row has-av off">${inner}</div>`;
     };
     $("list").innerHTML = `<div class="dt">\n    <button type="button" class="dt-back" data-dt-back>${detailFromPlayer ? "← プレイヤーに戻る" : dbPage === "albums" ? "← リリース楽曲の一覧に戻る" : "← 曲の一覧に戻る"}</button>\n    <div class="dt-hero${jk ? "" : " no-art"}">\n      ${jk ? `<span class="dt-jk"><img src="${esc(jk)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span>` : ""}\n      <div>\n        <h2 class="dt-title">${esc(r.title)}</h2>\n        ${inf && inf.yomi ? `<div class="dt-yomi">${esc(inf.yomi)}</div>` : ""}\n        ${singlesOfSong(detailKey).map((a => `<dl class="dt-relpc">\n          <div class="rp-top"><span class="rp-kind">${esc(a.kind || "リリース")}</span>${a.date ? `<span class="rp-date"><b>${fmtDay(a.date)}</b> 発売</span>` : ""}${db.canEdit ? `<button type="button" class="dt-rel-edit" data-album-edit="${esc(a.id)}">発売情報を編集</button>` : ""}</div>\n          ${a.artist ? `<div class="rp-row"><dt>アーティスト</dt><dd>${esc(splitArtists(a.artist).join("、"))}</dd></div>` : ""}\n          ${a.memo ? `<div class="rp-row"><dt>メモ</dt><dd>${esc(a.memo)}</dd></div>` : ""}\n        </dl><div class="dt-rel">${esc([ a.kind, a.date ? fmtDay(a.date) + " 発売" : "", a.artist ? artistFull(a.artist) : "" ].filter(Boolean).join("・"))}${a.memo ? `<span class="dt-rel-memo">${esc(a.memo)}</span>` : ""}${db.canEdit ? `<button type="button" class="dt-rel-edit" data-album-edit="${esc(a.id)}">発売情報を編集</button>` : ""}</div>`)).join("")}\n        ${typesOf(r).length ? `<div class="dt-types">${typeTagsHtml(r)}</div>` : ""}\n        ${(() => {
       const al = albumsOfSong(detailKey).filter((a => (a.tracks || []).length !== 1));
@@ -3379,7 +3661,7 @@ window.addEventListener("error", (e => {
       const others = withOf(x);
       const th = s.thumb || !(s.private || isOther(s)) ? `<img src="${esc(s.thumb || thumbUrl(s))}" alt="" loading="lazy" onerror="this.remove()">` : esc(s.private ? "非公開" : siteName(s));
       const inner = `<span class="pb" aria-hidden="true">▶</span><span class="d">${fmtDay(s.date)}</span><span class="th">${th}</span>\n      <span class="t"><span class="t1">${esc(x.title)}${x.artist ? `<small class="t1a" title="${esc(artistFull(x.artist))}">${esc(artistShort(x.artist))}</small>` : ""}</span><span class="t2"><span class="d2">${fmtDay(s.date)}</span><span class="t2s">${esc(s.title)}</span>${ok ? "" : `<span>再生できません</span>`}</span></span>\n      <span class="dt-av">${avatarsHtml(others, "lg")}</span>`;
-      return ok ? `<button type="button" class="dt-row has-av" data-play="${esc(s.id)}" data-i="${pi}" title="この回を再生">${inner}</button>` : `<div class="dt-row has-av off">${inner}</div>`;
+      return ok ? perfRow(s, pi, `<button type="button" class="dt-row has-av" data-play="${esc(s.id)}" data-i="${pi}" title="この回を再生">${inner}</button>`) : `<div class="dt-row has-av off">${inner}</div>`;
     };
     $("list").innerHTML = `<div class="dt">\n    <button type="button" class="dt-back" data-member-back>← メンバーの一覧に戻る</button>\n    <div class="dt-hero no-art mb-hero"><span class="mb-big">${avatarHtml(r.name)}</span><div>\n      <h2 class="dt-title">${esc(r.name)}</h2>\n      ${m && m.alias && m.alias.length ? `<div class="dt-yomi">${esc(m.alias.join("、"))}</div>` : ""}\n      ${db.canEdit ? `<div class="dt-acts"><button type="button" class="btn ghost" data-member-edit-name="${esc(r.name)}">編集</button></div>` : ""}\n    </div></div>\n    <div class="dt-stats">\n      <div class="dt-stat"><div class="l">一緒に歌った回数</div><div class="v">${r.perfs.length}<small>回</small></div></div>\n      <div class="dt-stat"><div class="l">曲数</div><div class="v">${r.songs.size}<small>曲</small></div></div>\n      <div class="dt-stat"><div class="l">初共演</div><div class="v">${r.first ? fmtDay(r.first) : "—"}</div></div>\n      <div class="dt-stat"><div class="l">最後の共演</div><div class="v">${r.last ? fmtDay(r.last) + `<small>${agoText(r.last)}</small>` : "—"}</div></div>\n    </div>\n    <div class="dt-sec"><div class="dt-sec-head"><h3>一緒に歌った記録</h3>${orderSeg()}</div><div class="dt-rows">${perfs.map(row).join("")}</div></div>\n  </div>`;
     markPlaying();
@@ -4348,6 +4630,7 @@ window.addEventListener("error", (e => {
   let poolNoLink = false, poolFellBack = false;
   const shufFilter = () => linkView && !poolNoLink ? catFilter : "";
   const shufQuery = () => linkView && !poolNoLink ? query : "";
+  const shufFav = () => linkView && !poolNoLink && favOnly;
   function clipCatOk(s) {
     const c = catOf(s), f = shufFilter();
     return f ? c === f : shuffleCats[c] !== false;
@@ -4374,12 +4657,13 @@ window.addEventListener("error", (e => {
     return x || String(t || "").trim();
   }
   function showCatFilter() {
-    document.querySelectorAll("#catFilter button").forEach((b => b.setAttribute("aria-pressed", b.dataset.cat === catFilter)));
+    document.querySelectorAll("#catFilter button[data-cat]").forEach((b => b.setAttribute("aria-pressed", b.dataset.cat === catFilter && !(favOnly && !catFilter))));
   }
   $("catFilter").addEventListener("click", (e => {
     const b = e.target.closest("button[data-cat]");
     if (!b) return;
     catFilter = b.dataset.cat;
+    if (!catFilter) favOnly = false;
     showCatFilter();
     render();
     showTargetState();
@@ -4457,11 +4741,12 @@ window.addEventListener("error", (e => {
       "有料ライブ": "有料"
     };
     const dr = detailCtx();
-    const sum = dr ? dr.label : catFilter ? SHORT[catFilter] : on.length === CATS.length ? "全部" : on.length + "/" + CATS.length;
+    const fv = !dr && shufFav();
+    const sum = dr ? dr.label : fv ? "★" + (catFilter ? SHORT[catFilter] : "") : catFilter ? SHORT[catFilter] : on.length === CATS.length ? "全部" : on.length + "/" + CATS.length;
     $("targetBtn").innerHTML = `<svg class="tg-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="14" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="8" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="16" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"></circle></svg><span class="tg-txt">対象：${esc(sum)} ▾</span>`;
-    $("targetBtn").title = "順番・ランダム再生の対象：" + (dr ? dr.title + "（" + (dr.scope || "詳細ページを開いている間") + "）" : catFilter ? catFilter + "のみ（絞り込み中）" : on.join("・") || "なし");
+    $("targetBtn").title = "順番・ランダム再生の対象：" + (dr ? dr.title + "（" + (dr.scope || "詳細ページを開いている間") + "）" : (fv ? "お気に入り" + (catFilter ? "・" : "だけ") : "") + (catFilter ? catFilter + "のみ（絞り込み中）" : fv ? "" : on.join("・") || "なし"));
     $("targetBtn").setAttribute("aria-label", $("targetBtn").title);
-    $("targetBtn").setAttribute("aria-pressed", !!catFilter || !!dr);
+    $("targetBtn").setAttribute("aria-pressed", !!catFilter || !!dr || !!fv);
     $("tpFilterNote").hidden = !catFilter;
     $("tpFilterNote").textContent = catFilter ? `いまは上の絞り込み「${catFilter}」が優先されています。「すべて」に戻すか、上の「連動」をオフにすると、ここで選んだカテゴリーが使われます。` : "";
     document.querySelectorAll("[data-shufcat]").forEach((cb => {
@@ -4471,6 +4756,7 @@ window.addEventListener("error", (e => {
   function retargetShuffle() {
     shuffleQueue = [];
     cycleEnded = false;
+    syncQueue();
   }
   const NEXT_NOTE = "（次の曲から反映）";
   function perfChip(p) {
@@ -4798,6 +5084,7 @@ window.addEventListener("error", (e => {
     }
     if (e.target.closest("[data-filter-clear]")) {
       songYear = "";
+      if (favOnly) setFavOnly(false, true);
       $("q").value = "";
       query = "";
       const all = document.querySelector('#catFilter button[data-cat=""]');
@@ -5279,6 +5566,10 @@ window.addEventListener("error", (e => {
     return videoEl && document.contains(videoEl) || ytPlayer && ytReady;
   }
   $("playBtn").onclick = () => {
+    if (!current && resumeInfo) {
+      resumeLast();
+      return;
+    }
     if (videoEl && document.contains(videoEl)) {
       if (videoEl.paused) videoEl.play().catch((() => {})); else videoEl.pause();
       return;
@@ -5691,7 +5982,7 @@ window.addEventListener("error", (e => {
     }
   }));
   function play(streamId, i, opts) {
-    const chaining = !!(opts && opts.chain);
+    const chaining = !!(opts && opts.chain), startAt = opts && opts.at != null ? Math.max(0, opts.at) : null;
     const s = db.streams.find((x => x.id === streamId));
     if (!s) return;
     if (i >= 0) i = playIdx(s, i);
@@ -5700,6 +5991,7 @@ window.addEventListener("error", (e => {
     resumeTries = 0;
     resumeChain = 0;
     playTriesSinceLoad = 0;
+    endResume();
     $("player").classList.remove("idle");
     const idx = i < 0 ? -1 : i;
     current = {
@@ -5715,14 +6007,15 @@ window.addEventListener("error", (e => {
       if (playHistory.length > 200) playHistory.shift();
     }
     openSetlist(streamId);
-    const t = idx < 0 || !hasTs(s.songs[idx]) ? 0 : s.songs[idx].t;
+    const t = startAt != null ? startAt : idx < 0 || !hasTs(s.songs[idx]) ? 0 : s.songs[idx].t;
     const end = idx < 0 ? Infinity : songEnd(s, idx);
     const clip = idx >= 0 && !s.sample ? clipFor(s, idx) : null;
+    const clipAt = clip ? startAt != null && startAt > clip.start && (clip.end == null || startAt < clip.end) ? startAt : clip.start : 0;
     current.clip = !!clip;
     seekTarget = clip ? {
       streamId: streamId,
       index: idx,
-      t: clip.start,
+      t: clipAt,
       end: clip.end != null ? clip.end : Infinity,
       arrived: false
     } : {
@@ -5736,7 +6029,7 @@ window.addEventListener("error", (e => {
     updateNow();
     if (clip) {
       destroyVideo();
-      playYouTube(clip.id, clip.start);
+      playYouTube(clip.id, clipAt);
     } else if (s.private) {
       destroyPlayer();
       destroyVideo();
@@ -5761,6 +6054,8 @@ window.addEventListener("error", (e => {
       playYouTube(s.videoId, t);
     }
     markPlaying();
+    syncQueue();
+    saveLast(true);
   }
   function playYouTube(videoId, t) {
     if (useFallback) {
@@ -5790,10 +6085,14 @@ window.addEventListener("error", (e => {
     pendingPlay = null;
     $("screen").innerHTML = "";
     current = null;
+    nextUp = [];
+    flowBack = null;
+    forgetLast();
     $("player").classList.add("idle");
     updateNow();
     $("nowSub").textContent = "曲名をクリックすると、その曲の頭から再生します";
     markPlaying();
+    syncQueue();
     const sb = $("stopBtn");
     if (sb && sb.tagName === "BUTTON" && sb.classList.contains("stop")) sb.disabled = true;
   }
@@ -5805,6 +6104,8 @@ window.addEventListener("error", (e => {
       $("nowSub").textContent = "";
       $("prevBtn").disabled = $("nextBtn").disabled = $("playBtn").disabled = true;
       setPlaying(false);
+      syncFavNow();
+      showResume();
       return;
     }
     const song = s.songs[current.index];
@@ -5828,11 +6129,13 @@ window.addEventListener("error", (e => {
     $("playBtn").disabled = false;
     if ($("stopBtn").classList.contains("stop")) $("stopBtn").disabled = false;
     $("prevBtn").disabled = shuffle ? playHistory.length < 2 : sequential ? !seqNeighbor(-1) : current.index >= 0 ? stepIndex(s, current.index, -1) < 0 : !anySong;
-    $("nextBtn").disabled = !shuffle && !sequential && (current.index >= 0 ? stepIndex(s, current.index, 1) < 0 : !anySong);
+    $("nextBtn").disabled = !shuffle && !sequential && !nextUp.length && !flowBack && (current.index >= 0 ? stepIndex(s, current.index, 1) < 0 : !anySong);
+    if (flowBack && !shuffle) $("prevBtn").disabled = false;
+    syncFavNow();
   }
   const openStreams = new Set;
   function isOpen(s) {
-    return openStreams.has(s.id) || !!query || current && current.streamId === s.id;
+    return openStreams.has(s.id) || !!query || favOnly || current && current.streamId === s.id;
   }
   $("list").addEventListener("click", (e => {
     const sm = e.target.closest(".setwrap > summary");
@@ -6046,6 +6349,10 @@ window.addEventListener("error", (e => {
       advance();
       return;
     }
+    if (!shuffle && !sequential && (nextUp.length || flowBack) && current.index >= 0 && (!seekTarget || seekTarget.arrived) && hasTs(s.songs[current.index]) && t >= songEnd(s, current.index) - .3) {
+      advance();
+      return;
+    }
     let idx = -1;
     if (!s.songs.some(hasTs)) return;
     for (let i = 0; i < s.songs.length; i++) {
@@ -6057,7 +6364,9 @@ window.addEventListener("error", (e => {
       current.index = idx;
       updateNow();
       markPlaying();
+      syncQueue();
     }
+    if (mediaPlaying()) saveLast();
   }
   setInterval(tick, 1e3);
   try {
@@ -6069,8 +6378,12 @@ window.addEventListener("error", (e => {
       if (e && e.preventDefault) e.preventDefault();
     };
   } catch (e) {}
+  addEventListener("pagehide", (() => saveLast(true)));
   document.addEventListener("visibilitychange", (() => {
-    if (document.hidden) return;
+    if (document.hidden) {
+      saveLast(true);
+      return;
+    }
     stallLastCt = null;
     bufLastCt = null;
     if (bufSince) bufSince = Date.now() - 4e3;
@@ -6158,8 +6471,24 @@ window.addEventListener("error", (e => {
     }
     if (k >= 0) play(s.id, k);
   }
-  $("prevBtn").onclick = () => sequential ? playSeq(-1) : stepPlay(-1);
-  $("nextBtn").onclick = () => shuffle ? playRandom() : sequential ? playSeq(1) : stepPlay(1);
+  $("prevBtn").onclick = () => {
+    if (flowBack && !shuffle) {
+      const f = flowBack;
+      flowBack = null;
+      if (f.index >= 0) play(f.streamId, f.index); else play(f.streamId, -1, {
+        at: f.t
+      });
+      return;
+    }
+    if (sequential) playSeq(-1); else stepPlay(-1);
+  };
+  $("nextBtn").onclick = () => {
+    if (playReserved()) return;
+    if (shuffle) {
+      flowBack = null;
+      playRandom();
+    } else if (sequential) playSeq(1); else if (flowBack) backToFlow(); else stepPlay(1);
+  };
   function songEnd(s, i) {
     const x = s.songs[i];
     if (!hasTs(x)) return Infinity;
@@ -6181,11 +6510,12 @@ window.addEventListener("error", (e => {
   function seqNeighbor(dir) {
     const {order: order, pool: pool} = seqPool();
     if (!pool.length) return null;
-    if (!current) return dir > 0 ? pool[0] : null;
-    const cs = order.get(current.streamId);
-    let ci = current.index;
+    const base = flowBack || current;
+    if (!base) return dir > 0 ? pool[0] : null;
+    const cs = order.get(base.streamId);
+    let ci = base.index;
     if (ci < 0) {
-      const st = db.streams.find((x => x.id === current.streamId)), t = currentTimeNow();
+      const st = db.streams.find((x => x.id === base.streamId)), t = flowBack ? flowBack.t : currentTimeNow();
       let before = -1;
       if (st && t != null) st.songs.forEach(((x, i) => {
         if (isPlayableSong(x) && hasTs(x) && x.t <= t) before = i;
@@ -6216,12 +6546,13 @@ window.addEventListener("error", (e => {
     }
     if (!n) return;
     seqEndShown = false;
+    flowBack = null;
     if (poolFellBack) toast("検索・絞り込みに一致する曲がないため、対象カテゴリーの全曲から次の曲を選びました");
     play(n.streamId, n.i);
   }
   let seqEndShown = false;
   function noPool() {
-    const msg = shufQuery() || shufFilter() || detailCtx() ? "検索・絞り込みに一致する曲がありません" : "再生できる曲がありません";
+    const msg = shufQuery() || shufFilter() || shufFav() || detailCtx() ? "検索・絞り込みに一致する曲がありません" : "再生できる曲がありません";
     if (current) {
       pausePlayback();
       toast(msg + "（連続再生はオンのままです）");
@@ -6254,7 +6585,11 @@ window.addEventListener("error", (e => {
   }
   function advance() {
     dbg("次の曲へ");
-    if (shuffle) playRandom(); else playSeq(1);
+    if (playReserved()) return;
+    if (shuffle) {
+      flowBack = null;
+      playRandom();
+    } else if (sequential) playSeq(1); else backToFlow();
   }
   function setMode(mode) {
     setShuffle(mode === "shuf");
@@ -6262,6 +6597,8 @@ window.addEventListener("error", (e => {
     seqEndShown = false;
     showMode();
     updateNow();
+    syncQueue();
+    saveLast(true);
   }
   const MODE_LABEL = {
     off: "連続再生：オフ",
@@ -6384,13 +6721,22 @@ window.addEventListener("error", (e => {
     const pool = [];
     for (const s of db.streams) {
       if (s.sample || s.private || s.members) continue;
-      const q = shufQuery();
-      const hit = str => String(str || "").toLowerCase().includes(q);
-      const titleHit = !q || hit(s.title);
+      const q = shufQuery(), fv = shufFav(), inDb = view === "songs";
+      const titleHit = !q || !inDb && matches(s.title);
+      const hit = x => inDb ? rowMatch({
+        title: x.title,
+        artist: x.artist,
+        perfs: [ {
+          s: {
+            songs: [ x ]
+          },
+          i: 0
+        } ]
+      }) : songMatch(s, x);
       s.songs.forEach(((x, i) => {
         if (isPartFollower(s, i) || inMedley(s, i)) return;
         const ok = parseClip(x.vurl) ? clipCatOk(s) : !isOther(s) && shuffleCatOk(s) && hasTs(x);
-        if (ok && isPlayableSong(x) && (includeUnit || !x.unit) && (titleHit || hit(x.title) || hit(x.artist) || isMedHead(x) && medItems(s, i).some((j => hit(s.songs[j].title) || hit(s.songs[j].artist))))) pool.push({
+        if (ok && isPlayableSong(x) && (includeUnit || !x.unit) && (!fv || isFav(s, i)) && (titleHit || hit(x) || isMedHead(x) && medItems(s, i).some((j => hit(s.songs[j]))))) pool.push({
           streamId: s.id,
           i: i
         });
@@ -6440,6 +6786,18 @@ window.addEventListener("error", (e => {
         }
         toast(`全${cycleTotal}曲を再生しました。もう一周します`);
       }
+      fillShuffleQueue();
+    }
+    const next = shuffleQueue.pop();
+    if (next && !shuffleQueue.length) cycleEnded = true;
+    if (!next) {
+      noPool();
+      return;
+    }
+    if (poolFellBack) toast("検索・絞り込みに一致する曲がないため、対象カテゴリーの全曲から選びました");
+    play(next.streamId, next.i);
+  }
+  function fillShuffleQueue() {
       shuffleQueue = shufflePool();
       cycleTotal = shuffleQueue.length;
       for (let k = shuffleQueue.length - 1; k > 0; k--) {
@@ -6455,15 +6813,6 @@ window.addEventListener("error", (e => {
           if (j >= 0) [shuffleQueue[n - 1], shuffleQueue[j]] = [ shuffleQueue[j], shuffleQueue[n - 1] ];
         }
       }
-    }
-    const next = shuffleQueue.pop();
-    if (next && !shuffleQueue.length) cycleEnded = true;
-    if (!next) {
-      noPool();
-      return;
-    }
-    if (poolFellBack) toast("検索・絞り込みに一致する曲がないため、対象カテゴリーの全曲から選びました");
-    play(next.streamId, next.i);
   }
   function setShuffle(on) {
     shuffle = on;
@@ -6472,13 +6821,14 @@ window.addEventListener("error", (e => {
     cycleEnded = false;
     showMode();
     updateNow();
+    syncQueue();
   }
   function onMediaEnded(clipEnd) {
     if (repeatMode === "one" && current && current.index >= 0) {
       play(current.streamId, current.index);
       return;
     }
-    if (shuffle || sequential) {
+    if (shuffle || sequential || nextUp.length || flowBack) {
       advance();
       return;
     }
@@ -6598,7 +6948,7 @@ window.addEventListener("error", (e => {
   function onMediaError(code) {
     const why = code != null ? "（YouTubeのエラー " + code + (YT_ERR[code] ? "：" + YT_ERR[code] : "") + "）" : "";
     const hint = code === 101 || code === 150 ? "。他のタブやアプリでYouTubeを再生していると出ることがあります" : "";
-    if (!shuffle && !sequential) {
+    if (!shuffle && !sequential && !nextUp.length && !flowBack) {
       if (code != null) toast("この動画は再生できません" + why + hint);
       return;
     }
@@ -6629,8 +6979,8 @@ window.addEventListener("error", (e => {
     setShuffle(true);
     playRandom();
     if (!shuffle) return;
-    const q = shufQuery(), f = shufFilter(), dr = detailCtx();
-    toast(dr ? dr.title + "からランダム再生します" : q || f ? `${f ? "「" + f + "」" : ""}${q ? "「" + q + "」に一致する" : "の"}曲からランダム再生します` : "対象カテゴリーの全曲からランダム再生します");
+    const q = shufQuery(), f = shufFilter(), fv = shufFav(), dr = detailCtx();
+    toast(dr ? dr.title + "からランダム再生します" : q || f || fv ? `${fv ? "お気に入り" + (f || q ? "のうち、" : "") : ""}${f ? "「" + f + "」" : ""}${q ? "「" + q + "」に一致する" : "の"}曲からランダム再生します` : "対象カテゴリーの全曲からランダム再生します");
   };
   function showLink() {
     $("linkOpt").checked = linkView;
@@ -6671,7 +7021,11 @@ window.addEventListener("error", (e => {
   $("list").addEventListener("click", (e => {
     const b = e.target.closest("button");
     if (!b) return;
-    if (b.dataset.play) return play(b.dataset.play, +b.dataset.i);
+    if (b.dataset.play) {
+      flowBack = null;
+      return play(b.dataset.play, +b.dataset.i);
+    }
+    if (b.dataset.rowmenu) return openRowMenu(b.dataset.rowmenu, +b.dataset.i);
     if (b.dataset.share) {
       const s = db.streams.find((x => x.id === b.dataset.share));
       if (s) shareLink({
@@ -6805,7 +7159,8 @@ window.addEventListener("error", (e => {
       shuffleQueue = [];
       cycleEnded = false;
     }
-    render();
+    clearTimeout(qTimer);
+    qTimer = setTimeout(render, 140);
   }));
   function fitDbName() {
     const el = $("dbName"), t = el.value || el.placeholder || "";
@@ -7311,6 +7666,632 @@ window.addEventListener("error", (e => {
     saveVolume();
   }));
   applyVolume();
+  const ICON_NEXT = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h15M4 12h9M4 18h7M18 13v8M14 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>';
+  const ICON_STAR = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.6l2.6 5.300 5.800 .800-4.200 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.200-4.100 5.800-.800z" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"></path></svg>';
+  const ICON_INFO = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 1 0 0 17a8.500 8.500 0 0 0 0-17M12 11v5.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="12" cy="7.800" r="1.200" fill="currentColor"></circle></svg>';
+  const streamOf = id => db.streams.find((x => x.id === id));
+  const FAV_KEY = "utawaku-fav";
+  function loadFavs() {
+    try {
+      const a = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      favs = new Set(Array.isArray(a) ? a : []);
+    } catch (e) {
+      favs = new Set;
+    }
+  }
+  loadFavs();
+  addEventListener("storage", (e => {
+    if (e.key !== FAV_KEY) return;
+    loadFavs();
+    render();
+    syncFavNow();
+  }));
+  function favKey(s, i) {
+    const x = s.songs[playIdx(s, i)];
+    return x ? (s.videoId || s.id) + "|" + normKey(x) : "";
+  }
+  function isFav(s, i) {
+    return favs.size > 0 && favs.has(favKey(s, i));
+  }
+  function toggleFav(sid, i) {
+    const s = streamOf(sid), k = s ? favKey(s, i) : "";
+    if (!k) return;
+    const on = !favs.has(k), pi = playIdx(s, i), title = s.songs[pi].title;
+    if (on) favs.add(k); else favs.delete(k);
+    let saved = true;
+    try {
+      localStorage.setItem(FAV_KEY, JSON.stringify([ ...favs ]));
+    } catch (e) {
+      saved = false;
+    }
+    if (shuffle && shufFav() && !detailCtx() && shuffleQueue.length) {
+      if (on) shuffleQueue.splice(Math.floor(Math.random() * shuffleQueue.length), 0, {
+        streamId: sid,
+        i: pi
+      }); else shuffleQueue = shuffleQueue.filter((q => !(q.streamId === sid && q.i === pi)));
+    }
+    if (favOnly) render(); else document.querySelectorAll(`#list [data-sid="${CSS.escape(sid)}"][data-i]`).forEach((el => {
+      if (el.matches("li.song, .dt-rw")) el.classList.toggle("fav", isFav(s, +el.dataset.i));
+    }));
+    syncFavChip();
+    syncFavNow();
+    if (actsRow) syncActs();
+    syncQueue();
+    toast(!saved ? "この端末では、お気に入りを保存できませんでした" : "「" + title + "」を" + (on ? "お気に入りに入れました" : "お気に入りから外しました"));
+  }
+  function favLabel(on) {
+    return on ? "お気に入りから外す" : "お気に入りに入れる";
+  }
+  function syncFavNow() {
+    const b = $("favNow"), s = current && streamOf(current.streamId);
+    const ok = !!(s && current.index >= 0 && s.songs[current.index] && isPlayableSong(s.songs[current.index]));
+    b.hidden = !ok;
+    if (!ok) return;
+    const on = isFav(s, current.index);
+    b.setAttribute("aria-pressed", on);
+    b.title = favLabel(on);
+    b.setAttribute("aria-label", b.title);
+  }
+  $("favNow").addEventListener("click", (() => {
+    if (current && current.index >= 0) toggleFav(current.streamId, current.index);
+  }));
+  function syncFavChip() {
+    let n = 0;
+    if (favs.size) for (const s of db.streams) s.songs.forEach(((x, i) => {
+      if (!isMemo(x) && !isPartFollower(s, i) && !inMedley(s, i) && isFav(s, i)) n++;
+    }));
+    $("favCount").textContent = n || "";
+    $("favChip").setAttribute("aria-pressed", favOnly);
+  }
+  function setFavOnly(on, silent) {
+    favOnly = !!on;
+    showCatFilter();
+    if (!silent) {
+      leaveLink();
+      render();
+    }
+    syncFavChip();
+    showTargetState();
+    retargetShuffle();
+  }
+  $("favChip").addEventListener("click", (() => setFavOnly(!favOnly)));
+
+  const rowActs = document.createElement("span");
+  rowActs.className = "s-acts";
+  rowActs.innerHTML = `<button type="button" class="s-act" data-act="next">${ICON_NEXT}</button><button type="button" class="s-act star" data-act="fav">${ICON_STAR}</button>`;
+  let actsRow = null;
+  const reservedAt = (sid, i) => nextUp.findIndex((n => n.streamId === sid && n.i === i));
+  function syncActs() {
+    const s = streamOf(actsRow.dataset.sid), i = +actsRow.dataset.i;
+    if (!s) return;
+    const [bn, bf] = rowActs.children, r = reservedAt(s.id, playIdx(s, i)) >= 0, f = isFav(s, i);
+    bn.setAttribute("aria-pressed", r);
+    bn.title = r ? "「次に流す」の予約を取り消す" : "次に流す（今の曲が終わったら流れます）";
+    bn.setAttribute("aria-label", bn.title);
+    bf.setAttribute("aria-pressed", f);
+    bf.title = favLabel(f);
+    bf.setAttribute("aria-label", bf.title);
+  }
+  function showRowActs(row) {
+    if (row && row === actsRow && rowActs.parentNode === row) return;
+    const s = row && streamOf(row.dataset.sid);
+    if (!s || !canPlaySong(s, +row.dataset.i)) {
+      actsRow = null;
+      rowActs.remove();
+      return;
+    }
+    actsRow = row;
+    syncActs();
+    row.appendChild(rowActs);
+  }
+  [ "mouseover", "focusin" ].forEach((type => $("list").addEventListener(type, (e => {
+    if (!canHover) return;
+    const row = e.target.closest("li.song[data-sid], .dt-rw");
+    if (row || type === "mouseover") showRowActs(row);
+  }))));
+  $("list").addEventListener("mouseleave", (() => {
+    if (actsRow && !actsRow.contains(document.activeElement)) showRowActs(null);
+  }));
+  $("list").addEventListener("focusout", (e => {
+    if (actsRow && !actsRow.contains(e.relatedTarget) && !actsRow.matches(":hover")) showRowActs(null);
+  }));
+  rowActs.addEventListener("click", (e => {
+    const b = e.target.closest("[data-act]");
+    if (!b || !actsRow) return;
+    e.stopPropagation();
+    const sid = actsRow.dataset.sid, i = +actsRow.dataset.i;
+    if (b.dataset.act === "fav") toggleFav(sid, i); else reserve(sid, i);
+  }));
+  function perfRow(s, i, html) {
+    return `<div class="dt-rw${isFav(s, i) ? " fav" : ""}" data-sid="${esc(s.id)}" data-i="${i}">${html}${canHover ? "" : `<button type="button" class="s-more dots" data-rowmenu="${esc(s.id)}" data-i="${i}" title="この歌唱の操作" aria-label="「${esc(s.songs[i].title)}」（${fmtDay(s.date)}）の操作を開く"></button>`}</div>`;
+  }
+  let rowFor = null;
+  function openRowMenu(sid, i) {
+    const s = streamOf(sid), x = s && s.songs[i];
+    if (!x) return;
+    rowFor = {
+      sid: sid,
+      i: i
+    };
+    const ok = canPlaySong(s, i), r = reservedAt(sid, playIdx(s, i)) >= 0, f = isFav(s, i);
+    const k = !isMedHead(x) && songHistory.has(normKey(x)) && !(view === "songs" && detailKey === normKey(x)) ? normKey(x) : "";
+    const row = (act, icon, label, note, on) => `<button type="button" class="sheet-b${on ? " on" : ""}" data-row="${act}">${icon}<span>${label}${note ? `<small>${note}</small>` : ""}</span></button>`;
+    $("rowTitle").textContent = x.title;
+    $("rowSub").textContent = [ x.artist ? artistShort(x.artist) : "", fmtDay(s.date) ].filter(Boolean).join("・");
+    $("rowList").innerHTML = (ok ? row("next", ICON_NEXT, r ? "「次に流す」を取り消す" : current ? "次に流す" : "再生する", r || !current ? "" : nextUp.length ? `予約の${nextUp.length + 1}曲目に入ります` : "今の曲が終わったら流れます", r) + row("fav", ICON_STAR, favLabel(f), f ? "" : "「★ お気に入り」にまとまります", f) : "") + (k ? row("info", ICON_INFO, "曲の詳細", "歌唱回数・歌った記録") : "");
+    rowFor.k = k;
+    $("rowDlg").showModal();
+  }
+  $("rowDlg").addEventListener("click", (e => {
+    const b = e.target.closest("[data-row]");
+    if (!b && e.target !== $("rowDlg")) return;
+    const act = b ? b.dataset.row : "close", t = rowFor;
+    $("rowDlg").close();
+    if (!t || act === "close") return;
+    if (act === "next") reserve(t.sid, t.i);
+    if (act === "fav") toggleFav(t.sid, t.i);
+    if (act === "info") openDetail(t.k, view === "streams");
+  }));
+
+  function reserve(sid, i) {
+    const s = streamOf(sid);
+    if (!s) return;
+    i = playIdx(s, i);
+    if (!canPlaySong(s, i)) return;
+    const name = "「" + s.songs[i].title + "」";
+    if (!current) {
+      flowBack = null;
+      play(sid, i);
+      toast(name + "を再生します");
+      return;
+    }
+    const k = reservedAt(sid, i);
+    if (k >= 0) {
+      nextUp.splice(k, 1);
+      updateNow();
+      toast(name + "の予約を取り消しました");
+    } else {
+      nextUp.push({
+        streamId: sid,
+        i: i
+      });
+      $("nextBtn").disabled = false;
+      toast(nextUp.length > 1 ? name + "を予約しました（" + nextUp.length + "曲目に流れます）" : name + "を次に流します");
+    }
+    if (actsRow) syncActs();
+    syncQueue();
+    saveLast(true);
+  }
+  function playReserved() {
+    while (nextUp.length) {
+      const n = nextUp.shift(), s = streamOf(n.streamId);
+      if (!s || !s.songs[n.i] || !canPlaySong(s, n.i)) continue;
+      if (!flowBack && current) {
+        const cs = streamOf(current.streamId), cx = cs && cs.songs[current.index], end = cx && hasTs(cx) && !current.clip ? songEnd(cs, current.index) : Infinity;
+        flowBack = {
+          streamId: current.streamId,
+          index: current.index,
+          t: Math.floor(isFinite(end) ? end : currentTimeNow() || 0)
+        };
+      }
+      play(n.streamId, n.i);
+      return true;
+    }
+    return false;
+  }
+  function backToFlow() {
+    const f = flowBack, s = f && streamOf(f.streamId);
+    flowBack = null;
+    if (!s) return;
+    if (canPlayStream(s) && !(f.index >= 0 && clipFor(s, f.index))) {
+      const last = f.index >= 0 && stepIndex(s, f.index, 1) < 0;
+      if (last) {
+        pausePlayback();
+        updateNow();
+        toast("予約した曲まで再生しました");
+        return;
+      }
+      play(s.id, -1, {
+        at: f.t
+      });
+      return;
+    }
+    const k = f.index >= 0 ? stepIndex(s, f.index, 1) : -1;
+    if (k >= 0) play(s.id, k); else {
+      pausePlayback();
+      updateNow();
+      toast("予約した曲まで再生しました");
+    }
+  }
+  function upcoming(n) {
+    if (!current) return [];
+    const out = [];
+    if (shuffle) {
+      if (!shuffleQueue.length && !cycleEnded) fillShuffleQueue();
+      for (let k = shuffleQueue.length - 1; k >= 0 && out.length < n; k--) out.push(shuffleQueue[k]);
+      return out;
+    }
+    const base = flowBack || current, s = streamOf(base.streamId);
+    if (!s) return out;
+    let at = base.index;
+    if (at < 0) {
+      const t = flowBack ? flowBack.t : currentTimeNow();
+      s.songs.forEach(((x, i) => {
+        if (isPlayableSong(x) && hasTs(x) && t != null && x.t <= t + .5) at = i;
+      }));
+    }
+    if (sequential) {
+      const {order: order, pool: pool} = seqPool(), cs = order.get(base.streamId);
+      return pool.filter((p => (order.get(p.streamId) - cs || p.i - at) > 0)).slice(0, n);
+    }
+    for (let k = stepIndex(s, at, 1); k >= 0 && out.length < n; k = stepIndex(s, k, 1)) out.push({
+      streamId: s.id,
+      i: k
+    });
+    return out;
+  }
+  function queueRow(q, attr) {
+    const s = streamOf(q.streamId), x = s && s.songs[q.i];
+    if (!x) return "";
+    return `<button type="button" class="qp-t" ${attr}><b>${esc(x.title)}</b><small>${esc([ x.artist ? artistShort(x.artist) : "", fmtDay(s.date) ].filter(Boolean).join("・"))}</small></button>`;
+  }
+  function renderQueue() {
+    const up = upcoming(5);
+    const flow = "このあと<small>" + (shuffle ? "ランダム再生" : sequential ? "順番再生" : "配信の続き") + "</small>";
+    $("queuePanel").innerHTML = `<div class="qp-col"><div class="qp-head"><b>次に流す曲</b>${nextUp.length ? `<button type="button" class="qp-clear" data-q="clear">すべて取り消す</button>` : ""}</div>${nextUp.length ? `<ol class="qp-list">${nextUp.map(((q, k) => `<li><span class="qp-no">${k + 1}</span>${queueRow(q, `data-q="now" data-k="${k}" title="今すぐ再生"`)}<button type="button" class="qp-x" data-q="del" data-k="${k}" title="予約を取り消す" aria-label="予約を取り消す">×</button></li>`)).join("")}</ol>` : `<p class="qp-none">まだ予約はありません。${canHover ? `曲にマウスを乗せて ${ICON_NEXT} を押す` : "曲の右の「…」から「次に流す」を選ぶ"}と、ここに並びます。</p>`}</div><div class="qp-col"><div class="qp-sub">${flow}</div>${up.length ? `<ul class="qp-list up">${up.map((q => `<li>${queueRow(q, `data-q="go" data-sid="${esc(q.streamId)}" data-i="${q.i}" title="ここから再生"`)}</li>`)).join("")}</ul>` : `<p class="qp-none">このあとの曲はありません。</p>`}</div>`;
+  }
+  function syncQueue() {
+    const b = $("queueBtn"), n = $("queueN");
+    b.hidden = !current;
+    n.hidden = !nextUp.length;
+    n.textContent = nextUp.length || "";
+    b.classList.toggle("has", nextUp.length > 0);
+    b.title = nextUp.length ? "次に流す曲：" + nextUp.length + "曲" : "次に流れる曲";
+    b.setAttribute("aria-label", b.title);
+    if (!current) closeQueue(); else if (!$("queuePanel").hidden) renderQueue();
+  }
+  function closeQueue() {
+    $("queuePanel").hidden = true;
+    $("queueBtn").setAttribute("aria-expanded", "false");
+  }
+  $("queueBtn").addEventListener("click", (e => {
+    e.stopPropagation();
+    const open = $("queuePanel").hidden;
+    $("targetPanel").hidden = true;
+    $("targetBtn").setAttribute("aria-expanded", "false");
+    if (!open) return closeQueue();
+    renderQueue();
+    $("queuePanel").hidden = false;
+    $("queueBtn").setAttribute("aria-expanded", "true");
+  }));
+  $("targetBtn").addEventListener("click", closeQueue);
+  document.addEventListener("click", closeQueue);
+  $("queuePanel").addEventListener("click", (e => {
+    e.stopPropagation();
+    const b = e.target.closest("[data-q]");
+    if (!b) return;
+    const act = b.dataset.q, k = +b.dataset.k;
+    if (act === "clear" || act === "del") {
+      if (act === "clear") nextUp = []; else nextUp.splice(k, 1);
+      updateNow();
+      if (actsRow) syncActs();
+      syncQueue();
+      saveLast(true);
+      return;
+    }
+    if (act === "now") {
+      nextUp.unshift(nextUp.splice(k, 1)[0]);
+      playReserved();
+      return;
+    }
+    const sid = b.dataset.sid, i = +b.dataset.i;
+    if (shuffle) {
+      const at = shuffleQueue.findIndex((q => q.streamId === sid && q.i === i));
+      if (at >= 0) shuffleQueue.splice(at, 1);
+      if (!shuffleQueue.length) cycleEnded = true;
+    }
+    flowBack = null;
+    play(sid, i);
+  }));
+
+  const LAST_KEY = "utawaku-last", LAST_Q = "utawaku-lastq";
+  let lastSaveAt = 0, lastQSaved = "";
+  const packQ = a => a.map((q => q.streamId + "#" + q.i));
+  const unpackQ = a => (Array.isArray(a) ? a : []).map((t => {
+    const k = String(t).lastIndexOf("#");
+    return {
+      streamId: String(t).slice(0, k),
+      i: +String(t).slice(k + 1)
+    };
+  })).filter((q => {
+    const s = streamOf(q.streamId);
+    return s && s.songs[q.i] && canPlaySong(s, q.i);
+  }));
+  function saveLast(force) {
+    const now = Date.now();
+    if (!current || !force && now - lastSaveAt < 5e3) return;
+    const s = streamOf(current.streamId);
+    if (!s || s.sample) return;
+    const t = seekTarget && seekTarget.streamId === s.id && !seekTarget.arrived ? seekTarget.t : currentTimeNow();
+    if (t == null) return;
+    lastSaveAt = now;
+    const x = s.songs[current.index];
+    try {
+      localStorage.setItem(LAST_KEY, JSON.stringify({
+        sid: s.id,
+        i: current.index,
+        k: x ? normKey(x) : "",
+        t: Math.floor(t),
+        clip: !!current.clip,
+        mode: autoMode(),
+        total: cycleTotal,
+        next: packQ(nextUp),
+        back: flowBack,
+        at: now
+      }));
+      const q = shuffle ? packQ(shuffleQueue).join("\n") : "";
+      if (q !== lastQSaved) {
+        lastQSaved = q;
+        localStorage.setItem(LAST_Q, q);
+      }
+    } catch (e) {}
+  }
+  function forgetLast() {
+    resumeInfo = null;
+    lastQSaved = "";
+    try {
+      localStorage.removeItem(LAST_KEY);
+      localStorage.removeItem(LAST_Q);
+    } catch (e) {}
+  }
+  function readLast() {
+    if (current || linkParams && (linkParams.s || linkParams.song)) return;
+    let o = null, q = "";
+    try {
+      o = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+      q = localStorage.getItem(LAST_Q) || "";
+    } catch (e) {}
+    resumeInfo = null;
+    const s = o && Date.now() - o.at < 30 * 864e5 && streamOf(o.sid);
+    if (s) {
+      let i = o.i;
+      if (i >= 0 && !(s.songs[i] && normKey(s.songs[i]) === o.k)) i = s.songs.findIndex((x => !isMemo(x) && normKey(x) === o.k));
+      if (o.i < 0 ? canPlayStream(s) : i >= 0 && canPlaySong(s, i)) resumeInfo = {
+        sid: s.id,
+        i: o.i < 0 ? -1 : i,
+        t: o.t,
+        clip: !!o.clip,
+        mode: o.mode,
+        total: o.total || 0,
+        q: q ? q.split("\n") : [],
+        next: o.next || [],
+        back: o.back || null
+      };
+    }
+    showResume();
+  }
+  function showResume() {
+    const r = !current && resumeInfo, pl = $("player"), was = pl.classList.contains("resume");
+    const card = $("screen").querySelector(".rs-card");
+    if (card) card.remove();
+    pl.classList.toggle("resume", !!r);
+    const label = document.querySelector(".now-label");
+    if (label) label.textContent = r ? "前回の続き" : "♪ NOW SINGING";
+    if (!r) {
+      if (was && !current) {
+        $("nowTitle").textContent = "—";
+        $("nowSub").textContent = "曲名をクリックすると、その曲の頭から再生します";
+        $("playBtn").disabled = true;
+      }
+      return;
+    }
+    const s = streamOf(r.sid), x = r.i >= 0 ? s.songs[r.i] : null;
+    const pos = x && !r.clip && hasTs(x) ? Math.max(0, r.t - x.t) : r.clip ? 0 : r.t;
+    const mode = r.mode === "shuf" ? "ランダム再生" : r.mode === "seq" ? "順番再生" : "";
+    const more = (r.next || []).length ? "予約 " + r.next.length + "曲" : "";
+    $("nowTitle").textContent = x ? x.title : s.title;
+    $("nowSub").innerHTML = `<span class="rs-line"><b>前回の続き</b><span>${esc([ x && x.artist ? artistShort(x.artist) : "", fmtDay(s.date), pos > 5 ? fmt(pos) + "から" : "", mode, more ].filter(Boolean).join("・"))}</span></span>`;
+    $("playBtn").disabled = false;
+    $("playBtn").title = "続きから再生";
+    $("playBtn").setAttribute("aria-label", "続きから再生");
+    const img = s.thumb || (s.videoId && (s.source || "youtube") === "youtube" ? thumbUrl(s) : "");
+    $("screen").insertAdjacentHTML("beforeend", `<button type="button" class="rs-card" data-resume>${img ? `<img src="${esc(img)}" alt="" onerror="this.remove()">` : ""}<span class="rs-in"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span><b>続きから再生</b></span></button>`);
+  }
+  function endResume() {
+    if (!resumeInfo && !$("player").classList.contains("resume")) return;
+    resumeInfo = null;
+    $("player").classList.remove("resume");
+    const card = $("screen").querySelector(".rs-card"), label = document.querySelector(".now-label");
+    if (card) card.remove();
+    if (label) label.textContent = "♪ NOW SINGING";
+  }
+  function resumeLast() {
+    const r = resumeInfo;
+    if (!r) return;
+    const x = r.i >= 0 ? streamOf(r.sid).songs[r.i] : null;
+    shuffle = r.mode === "shuf";
+    sequential = r.mode === "seq";
+    shuffleQueue = shuffle ? unpackQ(r.q) : [];
+    cycleEnded = shuffle && !shuffleQueue.length && r.total > 0;
+    cycleTotal = r.total;
+    seqEndShown = false;
+    nextUp = unpackQ(r.next);
+    flowBack = r.back && streamOf(r.back.streamId) ? r.back : null;
+    showMode();
+    play(r.sid, r.i, {
+      at: r.i < 0 ? Math.max(0, r.t - 2) : r.clip || !hasTs(x) ? r.t : Math.max(x.t, r.t - 2)
+    });
+  }
+  $("screen").addEventListener("click", (e => {
+    if (e.target.closest("[data-resume]")) resumeLast();
+  }));
+
+  let jumpRaf = 0, jumpCur = "", jumpYearOpen = "", jumpStats = [];
+  const headFixed = matchMedia("(min-width: 1200px)");
+  function readJump() {
+    const m = new Map;
+    document.querySelectorAll("#list > article.stream[data-ym]").forEach((a => {
+      const ym = a.dataset.ym, y = ym.slice(0, 4);
+      if (!/^\d{4}$/.test(y)) return;
+      if (!m.has(y)) m.set(y, new Map);
+      m.get(y).set(ym, (m.get(y).get(ym) || 0) + 1);
+    }));
+    jumpStats = [ ...m.entries() ].map((([y, mm]) => ({
+      y: y,
+      n: [ ...mm.values() ].reduce(((a, b) => a + b), 0),
+      months: [ ...mm.entries() ]
+    })));
+  }
+  function syncJump(fresh) {
+    const box = $("jump");
+    if (fresh) readJump();
+    const streams = view === "streams" && !focusStream && !loading, years = streams && jumpStats.length > 1;
+    const search = !headFixed.matches && !loading && view !== "check";
+    const on = scrollY > (headFixed.matches ? 700 : Math.max(420, $("head").offsetHeight)) && (years || search);
+    if (box.hidden === on) {
+      box.hidden = !on;
+      if (!on) closeJump();
+    }
+    if (!on) return;
+    $("jumpSearch").hidden = !search;
+    $("jumpYear").hidden = !years;
+    if (!years) return;
+    const r = $("list").getBoundingClientRect(), y = (headFixed.matches ? $("head").offsetHeight : 0) + 60;
+    let el = null;
+    for (const dy of [ 0, 24, 48 ]) {
+      el = document.elementFromPoint(r.left + r.width / 2, y + dy);
+      el = el && el.closest("article.stream[data-ym]");
+      if (el) break;
+    }
+    if (el && el.dataset.ym !== jumpCur) {
+      jumpCur = el.dataset.ym;
+      $("jumpLabel").textContent = jumpCur.slice(0, 4) + "年" + +jumpCur.slice(5, 7) + "月";
+      if (!$("jumpPanel").hidden) renderJump();
+    }
+  }
+  function renderJump() {
+    const open = jumpStats.find((x => x.y === jumpYearOpen)) || jumpStats.find((x => x.y === jumpCur.slice(0, 4))) || jumpStats[0];
+    if (!open) return;
+    $("jumpPanel").innerHTML = `<div class="jp-head"><b>年へ移動</b><button type="button" class="jp-top" data-jump="top">いちばん上へ</button></div><div class="jp-years">${jumpStats.map((x => `<button type="button" data-jump="${x.y}" aria-pressed="${x === open}">${x.y}<small>${x.n}件</small></button>`)).join("")}</div><div class="jp-sub">${open.y}年の月</div><div class="jp-months">${open.months.map((([ym, n]) => `<button type="button" data-jump="${ym}"${ym === jumpCur ? ' aria-current="true"' : ""}>${+ym.slice(5)}月<small>${n}</small></button>`)).join("")}</div>`;
+  }
+  function closeJump() {
+    $("jumpPanel").hidden = true;
+    $("jumpYear").setAttribute("aria-expanded", "false");
+    jumpYearOpen = "";
+  }
+  function jumpTo(ym) {
+    const el = document.querySelector(`#list > article.stream[data-ym^="${ym}"]`);
+    if (!el) return;
+    const go = () => scrollTo({
+      top: Math.max(0, scrollY + el.getBoundingClientRect().top - (headFixed.matches ? $("head").offsetHeight : 0) - 12),
+      behavior: "instant"
+    });
+    go();
+    requestAnimationFrame((() => requestAnimationFrame(go)));
+  }
+  $("jumpYear").addEventListener("click", (e => {
+    e.stopPropagation();
+    if (!$("jumpPanel").hidden) return closeJump();
+    readJump();
+    renderJump();
+    $("jumpPanel").hidden = false;
+    $("jumpYear").setAttribute("aria-expanded", "true");
+  }));
+  $("jumpPanel").addEventListener("click", (e => {
+    e.stopPropagation();
+    const b = e.target.closest("[data-jump]");
+    if (!b) return;
+    const to = b.dataset.jump;
+    if (to === "top") {
+      closeJump();
+      scrollTo({
+        top: 0,
+        behavior: "instant"
+      });
+      return;
+    }
+    if (to.length === 4) {
+      jumpYearOpen = to;
+      renderJump();
+    } else closeJump();
+    jumpTo(to);
+  }));
+  $("jumpSearch").addEventListener("click", (() => {
+    closeJump();
+    scrollTo({
+      top: 0,
+      behavior: "instant"
+    });
+    $("q").focus({
+      preventScroll: true
+    });
+  }));
+  document.addEventListener("click", (() => {
+    if (!$("jumpPanel").hidden) closeJump();
+  }));
+  addEventListener("scroll", (() => {
+    if (jumpRaf) return;
+    jumpRaf = requestAnimationFrame((() => {
+      jumpRaf = 0;
+      syncJump(false);
+    }));
+  }), {
+    passive: true
+  });
+
+  let ghState = null;
+  function publishBody(st) {
+    const pg = st && st.page || {};
+    const when = pg.at ? `（${pg.same ? "" : "前回の反映："}${ghFmt(pg.at)}${pg.same ? " に反映" : ""}）` : "";
+    const state = !st ? "状態を確かめています…" : pg.same ? "公開ページと同じ画面です" + when : pg.same === false ? "まだ公開していない変更があります" + when : "公開ページの状態を確かめられませんでした";
+    const img = !(st && st.imgLeft) ? "" : st.imgErr != null ? `画像を分けて送れませんでした（コード ${st.imgErr}）。1時間ほどあけて、自動でやり直します。公開ページは今までどおり見られます` : `画像を分けて送っています（残り ${st.imgLeft}枚。5分おきに自動で続きます）`;
+    return `<div class="bk-sec pub-sec">
+      <h3>画面</h3>
+      <p class="bulk-lead">いま開いているこの画面を、そのまま公開ページに反映します。GASで動きを確かめてから押してください。</p>
+      <div class="bk-row"><button type="button" class="btn primary" id="pubPage">この画面を公開ページに反映する</button></div>
+      <p class="pub-st${pg.same === false ? " warn" : ""}">${esc(state)}</p>
+    </div>
+    <div class="bk-sec pub-sec">
+      <h3>データ</h3>
+      <p class="bulk-lead">保存した内容は、5分おきに自動で送られます。すぐに出したいときだけ押してください。</p>
+      <div class="bk-row"><button type="button" class="btn" id="pubData">データを今すぐ送る</button></div>
+      <p class="pub-st">${st && st.okAt ? `最後の送信：${ghFmt(st.okAt)}` : ""}${img ? `<br>${esc(img)}` : ""}</p>
+    </div>
+    ${st && st.site ? `<div class="bk-sec"><a class="pub-link" href="${esc(st.site)}" target="_blank" rel="noopener">公開ページを開く ↗</a></div>` : ""}`;
+  }
+  function syncPub() {
+    const st = ghState, ok = !!(db.canEdit && st && st.configured);
+    $("pubBtn").hidden = !ok;
+    $("pubDot").hidden = !(ok && st.page && st.page.same === false);
+    $("pubBtn").title = ok && st.page && st.page.same === false ? "まだ公開していない画面の変更があります" : "GASで確かめた画面を、公開ページに反映します";
+    if ($("bulkDlg").open && $("pubPage") && !$("pubPage").disabled) $("bulkBody").innerHTML = publishBody(st);
+  }
+  $("pubBtn").addEventListener("click", (() => {
+    openBulk("公開ページに反映", publishBody(ghState), "", null);
+    checkGitHub();
+  }));
+  $("bulkBody").addEventListener("click", (e => {
+    const b = e.target.closest("#pubPage, #pubData");
+    if (!b) return;
+    const page = b.id === "pubPage", label = b.textContent;
+    b.disabled = true;
+    b.textContent = page ? "反映しています…" : "送っています…";
+    $("bulkErr").textContent = "";
+    callServer(page ? "publishPage" : "pushGitHubNow").then((st => {
+      b.disabled = false;
+      renderGh(st);
+      if (st && st.err && !page) {
+        $("bulkErr").textContent = "送れませんでした：" + st.err.msg;
+        return;
+      }
+      toast(page && st.page && st.page.sent === false ? "公開ページは、もうこの画面と同じです" : (page ? "公開ページに反映しました" : "データを送りました") + "（出るまで1〜2分かかります）");
+    }), (err => {
+      b.disabled = false;
+      b.textContent = label;
+      $("bulkErr").textContent = (page ? "反映できませんでした：" : "送れませんでした：") + (err && err.message ? err.message : err);
+    }));
+  }));
+
   function setupMarquee() {
     document.querySelectorAll("#nowSub .mqbox").forEach(setupMarqueeBox);
   }
