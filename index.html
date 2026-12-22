@@ -1719,7 +1719,7 @@ body:has(.jump:not([hidden])) .toast { bottom: calc(var(--bar-h, 80px) + 66px); 
         <button class="btn vid-size" id="vidSizeBtn" type="button" aria-pressed="false" title="動画の大きさを切り替えます">動画：小</button>
         <button class="btn" id="unitBtn" aria-pressed="false" title="順番・ランダム再生の対象を切り替えます">ユニット<span class="lbl">も含む</span></button>
         <button class="btn" id="targetBtn" type="button" aria-expanded="false" title="順番・ランダム再生の対象カテゴリー">対象<span class="lbl">カテゴリー</span> ▾</button>
-        <button class="btn icon q-btn" id="queueBtn" type="button" aria-expanded="false" title="次に流れる曲" aria-label="次に流れる曲" hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M10.500 6H21M10.500 12H21M10.500 18H21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M3 2.800v6.400l4.800-3.200z" fill="currentColor"></path><circle cx="4.800" cy="12.300" r="1.500" fill="currentColor"></circle><circle cx="4.800" cy="18" r="1.500" fill="currentColor"></circle></svg><span class="q-n" id="queueN" hidden></span></button>
+        <button class="btn icon q-btn" id="queueBtn" type="button" aria-expanded="false" title="再生キュー" aria-label="再生キュー" hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M10.500 6H21M10.500 12H21M10.500 18H21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M3 2.800v6.400l4.800-3.200z" fill="currentColor"></path><circle cx="4.800" cy="12.300" r="1.500" fill="currentColor"></circle><circle cx="4.800" cy="18" r="1.500" fill="currentColor"></circle></svg><span class="q-n" id="queueN" hidden></span></button>
       </div>
       <div class="target-panel" id="targetPanel" hidden>
         <label class="check tp-link"><input type="checkbox" id="linkOpt2" checked> 画面の検索・絞り込みと連動する</label>
@@ -1735,7 +1735,7 @@ body:has(.jump:not([hidden])) .toast { bottom: calc(var(--bar-h, 80px) + 66px); 
       </div>
     </div>
   </div>
-  <div class="queue-panel" id="queuePanel" role="dialog" aria-label="次に流れる曲" hidden></div>
+  <div class="queue-panel" id="queuePanel" role="dialog" aria-label="再生キュー" hidden></div>
 </aside>
 
 <div class="jump" id="jump" hidden>
@@ -7766,7 +7766,7 @@ window.addEventListener("error", (e => {
     if (!s) return;
     const [bn, bf] = rowActs.children, r = reservedAt(s.id, playIdx(s, i)) >= 0, f = isFav(s, i);
     bn.setAttribute("aria-pressed", r);
-    bn.title = r ? "「次に流す」の予約を取り消す" : "次に流す（今の曲が終わったら流れます）";
+    bn.title = r ? "キューから外す" : "キューに追加（今の曲が終わったら流れます）";
     bn.setAttribute("aria-label", bn.title);
     bf.setAttribute("aria-pressed", f);
     bf.title = favLabel(f);
@@ -7818,7 +7818,7 @@ window.addEventListener("error", (e => {
     const row = (act, icon, label, note, on) => `<button type="button" class="sheet-b${on ? " on" : ""}" data-row="${act}">${icon}<span>${label}${note ? `<small>${note}</small>` : ""}</span></button>`;
     $("rowTitle").textContent = x.title;
     $("rowSub").textContent = [ x.artist ? artistShort(x.artist) : "", fmtDay(s.date) ].filter(Boolean).join("・");
-    $("rowList").innerHTML = (ok ? row("next", ICON_NEXT, r ? "「次に流す」を取り消す" : current ? "次に流す" : "再生する", r || !current ? "" : nextUp.length ? `予約の${nextUp.length + 1}曲目に入ります` : "今の曲が終わったら流れます", r) + row("fav", ICON_STAR, favLabel(f), f ? "" : "「★ お気に入り」にまとまります", f) : "") + (k ? row("info", ICON_INFO, "曲の詳細", "歌唱回数・歌った記録") : "");
+    $("rowList").innerHTML = (ok ? row("next", ICON_NEXT, r ? "キューから外す" : current ? "キューに追加" : "再生する", r || !current ? "" : nextUp.length ? `キューの${nextUp.length + 1}曲目に入ります` : "今の曲が終わったら流れます", r) + row("fav", ICON_STAR, favLabel(f), f ? "" : "「★ お気に入り」にまとまります", f) : "") + (k ? row("info", ICON_INFO, "曲の詳細", "歌唱回数・歌った記録") : "");
     rowFor.k = k;
     $("rowDlg").showModal();
   }
@@ -7849,14 +7849,14 @@ window.addEventListener("error", (e => {
     if (k >= 0) {
       nextUp.splice(k, 1);
       updateNow();
-      toast(name + "の予約を取り消しました");
+      toast(name + "をキューから外しました");
     } else {
       nextUp.push({
         streamId: sid,
         i: i
       });
       $("nextBtn").disabled = false;
-      toast(nextUp.length > 1 ? name + "を予約しました（" + nextUp.length + "曲目に流れます）" : name + "を次に流します");
+      toast(name + "をキューに追加しました" + (nextUp.length > 1 ? "（" + nextUp.length + "曲目）" : ""));
     }
     if (actsRow) syncActs();
     syncQueue();
@@ -7888,7 +7888,7 @@ window.addEventListener("error", (e => {
       if (last) {
         pausePlayback();
         updateNow();
-        toast("予約した曲まで再生しました");
+        toast("キューの曲まで再生しました");
         return;
       }
       play(s.id, -1, {
@@ -7900,7 +7900,7 @@ window.addEventListener("error", (e => {
     if (k >= 0) play(s.id, k); else {
       pausePlayback();
       updateNow();
-      toast("予約した曲まで再生しました");
+      toast("キューの曲まで再生しました");
     }
   }
   function upcoming(n) {
@@ -7938,7 +7938,7 @@ window.addEventListener("error", (e => {
   function renderQueue() {
     const up = upcoming(5);
     const flow = "このあと<small>" + (shuffle ? "ランダム再生" : sequential ? "順番再生" : "配信の続き") + "</small>";
-    $("queuePanel").innerHTML = `<div class="qp-col"><div class="qp-head"><b>次に流す曲</b>${nextUp.length ? `<button type="button" class="qp-clear" data-q="clear">すべて取り消す</button>` : ""}</div>${nextUp.length ? `<ol class="qp-list">${nextUp.map(((q, k) => `<li><span class="qp-no">${k + 1}</span>${queueRow(q, `data-q="now" data-k="${k}" title="今すぐ再生"`)}<button type="button" class="qp-x" data-q="del" data-k="${k}" title="予約を取り消す" aria-label="予約を取り消す">×</button></li>`)).join("")}</ol>` : `<p class="qp-none">まだ予約はありません。${canHover ? `曲にマウスを乗せて ${ICON_NEXT} を押す` : "曲の右の「…」から「次に流す」を選ぶ"}と、ここに並びます。</p>`}</div><div class="qp-col"><div class="qp-sub">${flow}</div>${up.length ? `<ul class="qp-list up">${up.map((q => `<li>${queueRow(q, `data-q="go" data-sid="${esc(q.streamId)}" data-i="${q.i}" title="ここから再生"`)}</li>`)).join("")}</ul>` : `<p class="qp-none">このあとの曲はありません。</p>`}</div>`;
+    $("queuePanel").innerHTML = `<div class="qp-col"><div class="qp-head"><b>再生キュー</b>${nextUp.length ? `<button type="button" class="qp-clear" data-q="clear">すべて外す</button>` : ""}</div>${nextUp.length ? `<ol class="qp-list">${nextUp.map(((q, k) => `<li><span class="qp-no">${k + 1}</span>${queueRow(q, `data-q="now" data-k="${k}" title="今すぐ再生"`)}<button type="button" class="qp-x" data-q="del" data-k="${k}" title="キューから外す" aria-label="キューから外す">×</button></li>`)).join("")}</ol>` : `<p class="qp-none">まだ曲はありません。${canHover ? `曲にマウスを乗せて ${ICON_NEXT} を押す` : "曲の右の「…」から「キューに追加」を選ぶ"}と、ここに並びます。</p>`}</div><div class="qp-col"><div class="qp-sub">${flow}</div>${up.length ? `<ul class="qp-list up">${up.map((q => `<li>${queueRow(q, `data-q="go" data-sid="${esc(q.streamId)}" data-i="${q.i}" title="ここから再生"`)}</li>`)).join("")}</ul>` : `<p class="qp-none">このあとの曲はありません。</p>`}</div>`;
   }
   function syncQueue() {
     const b = $("queueBtn"), n = $("queueN");
@@ -7946,7 +7946,7 @@ window.addEventListener("error", (e => {
     n.hidden = !nextUp.length;
     n.textContent = nextUp.length || "";
     b.classList.toggle("has", nextUp.length > 0);
-    b.title = nextUp.length ? "次に流す曲：" + nextUp.length + "曲" : "次に流れる曲";
+    b.title = nextUp.length ? "再生キュー：" + nextUp.length + "曲" : "再生キュー";
     b.setAttribute("aria-label", b.title);
     if (!current) closeQueue(); else if (!$("queuePanel").hidden) renderQueue();
   }
@@ -8088,7 +8088,7 @@ window.addEventListener("error", (e => {
     const s = streamOf(r.sid), x = r.i >= 0 ? s.songs[r.i] : null;
     const pos = x && !r.clip && hasTs(x) ? Math.max(0, r.t - x.t) : r.clip ? 0 : r.t;
     const mode = r.mode === "shuf" ? "ランダム再生" : r.mode === "seq" ? "順番再生" : "";
-    const more = (r.next || []).length ? "予約 " + r.next.length + "曲" : "";
+    const more = (r.next || []).length ? "キュー " + r.next.length + "曲" : "";
     $("nowTitle").textContent = x ? x.title : s.title;
     $("nowSub").innerHTML = `<span class="rs-line"><b>前回の続き</b><span>${esc([ x && x.artist ? artistShort(x.artist) : "", fmtDay(s.date), pos > 5 ? fmt(pos) + "から" : "", mode, more ].filter(Boolean).join("・"))}</span></span>`;
     $("playBtn").disabled = false;
